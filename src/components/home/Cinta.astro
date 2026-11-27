@@ -1,0 +1,54 @@
+---
+import { cinta } from '../../data/lineas';
+---
+
+<div class="cinta" role="region" aria-label={cinta.join(', ')}>
+  <div class="cinta__pista" aria-hidden="true">
+    {[...cinta, ...cinta].map((t) => <span>{t}</span>)}
+  </div>
+  <button class="cinta__pausa" type="button" data-pausa>Pausar movimiento</button>
+</div>
+
+<style>
+  .cinta { position: relative; background: #FF5C7A; color: #2A1F70; overflow: hidden; border-block: 2px solid #2A1F70; }
+  .cinta__pista { display: flex; width: max-content; }
+  .cinta__pista span {
+    font: 800 44px/1 var(--font-display); padding: 18px 28px 18px 0; white-space: nowrap;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .cinta__pista span::after { content: ""; width: 14px; height: 14px; background: #2A1F70; display: block; }
+  .cinta__pausa {
+    position: absolute; right: 16px; top: 50%; translate: 0 -50%;
+    min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px;
+    background: #2A1F70; color: #FFFFFF; font: 650 14px/1 var(--font-sans); cursor: pointer;
+  }
+  .cinta__pausa:hover { background: #33268A; }
+  .cinta__pausa:focus-visible { outline: 2px solid #2A1F70; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cinta__pista { animation: desliza 32s linear infinite; }
+  }
+  /* Sin animación no hace falta el botón */
+  @media (prefers-reduced-motion: reduce) {
+    .cinta__pausa { display: none; }
+  }
+  @media (max-width: 960px) {
+    .cinta__pista span { font-size: 30px; }
+    .cinta__pausa { font-size: 13px; padding: 0 12px; }
+  }
+</style>
+
+<script>
+  const html = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('[data-pausa]');
+  const pintar = () => {
+    if (boton) boton.textContent = html.classList.contains('quieto') ? 'Reanudar movimiento' : 'Pausar movimiento';
+  };
+  try { if (localStorage.getItem('movimiento') === 'pausado') html.classList.add('quieto'); } catch {}
+  pintar();
+  boton?.addEventListener('click', () => {
+    const quieto = html.classList.toggle('quieto');
+    try { localStorage.setItem('movimiento', quieto ? 'pausado' : 'activo'); } catch {}
+    pintar();
+  });
+</script>

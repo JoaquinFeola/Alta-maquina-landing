@@ -1,0 +1,20 @@
+---
+/** Logo am. + nombre. `negativo` lo pone en blanco para fondos de tinta. */
+interface Props {
+  negativo?: boolean;
+  class?: string;
+}
+const { negativo = false, class: clase } = Astro.props;
+const trazo = negativo ? '#FFFFFF' : 'currentColor';
+---
+
+<a class:list={['marca', clase]} href="/" aria-label="altamaquina, inicio" style={negativo ? 'color:#FFFFFF' : undefined}>
+  <svg viewBox="0 22 70 32" aria-hidden="true">
+    <g fill="none" stroke={trazo} stroke-width="7">
+      <circle cx="16" cy="38" r="9.5"></circle>
+      <path d="M25.5 25V51M25.5 51V35.5a7 7 0 0 1 14 0V51M39.5 35.5a7 7 0 0 1 14 0V51"></path>
+    </g>
+    <rect x="60" y="44" width="7" height="7" fill="#FF5C7A"></rect>
+  </svg>
+  <span>altamaquina</span>
+</a>

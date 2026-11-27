@@ -1,0 +1,160 @@
+---
+/**
+ * Cierre: etiqueta rosa gigante con el formulario de presupuesto.
+ * El formulario manda a /api/contact (Resend). El campo "plan" lleva lo que eligió la persona.
+ */
+import Icono from '../Icono.astro';
+import { lineas } from '../../data/lineas';
+import { paginasWeb } from '../../data/paginas-web';
+import { redes } from '../../data/contacto';
+
+const opciones = [
+  ...lineas.filter((l) => l.id !== 'web').map((l) => l.nombre),
+  ...paginasWeb.map((p) => `Página web: ${p.nombre}`),
+  'Otra consulta',
+];
+---
+
+<section id="contacto" class="seccion contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap">
+    <div class="etq-cta revela-cuelga">
+      <div class="etq-cta__texto">
+        <h2 id="contacto-titulo">Contanos qué necesitás y te pasamos el presupuesto.</h2>
+        <p class="etq-cta__lead">Presupuesto sin cargo en 24 h. Hablás directo con quien hace el trabajo.</p>
+        <div class="etq-cta__redes">
+          {redes.map((r) => (
+            <a
+              class="btn btn--tinta-fija"
+              href={r.url}
+              target={r.url.startsWith('http') ? '_blank' : undefined}
+              rel={r.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <Icono nombre={r.icono} />
+              {r.nombre}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-caja">
+        <form id="consulta-form" class="form" novalidate>
+          <div class="form__fila">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+            </div>
+            <div class="campo">
+              <label for="email">Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="plan">Qué necesitás</label>
+            <select id="plan" name="plan" required>
+              <option value="" disabled selected>Elegí una opción</option>
+              {opciones.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensaje">Contanos un poco más <span class="chico">(opcional)</span></label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Qué hace tu negocio y qué te gustaría resolver"></textarea>
+          </div>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn--primario btn--grande" type="submit" id="form-enviar">Enviar consulta</button>
+        </form>
+
+        <div class="form__listo" id="form-listo" hidden tabindex="-1">
+          <span class="etq etq--ok">Enviada</span>
+          <p class="tit">Recibimos tu consulta.</p>
+          <p class="suave">Te escribimos al mail que dejaste con el presupuesto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto { padding-top: 0; overflow-x: clip; }
+  .etq-cta {
+    background: #FF5C7A; color: #2A1F70;
+    clip-path: polygon(72px 0, 100% 0, 100% 100%, 72px 100%, 0 50%);
+    -webkit-mask: radial-gradient(circle 18px at 84px 50%, #0000 96%, #000 100%);
+    mask: radial-gradient(circle 18px at 84px 50%, #0000 96%, #000 100%);
+    border-radius: 0 6px 6px 0; padding: 72px 64px 72px 150px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 48px; align-items: center;
+  }
+  .etq-cta__texto { display: flex; flex-direction: column; gap: 24px; }
+  .etq-cta h2 { font: 800 80px/.9 var(--font-display); text-wrap: balance; }
+  .etq-cta__lead { font: 500 20px/30px var(--font-sans); }
+  .etq-cta__redes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .etq-cta :focus-visible { outline-color: #2A1F70; }
+
+  .form-caja { background: var(--papel-alto); color: var(--texto); border-radius: 6px; padding: 28px; box-shadow: 0 24px 48px -20px rgba(42, 31, 112, .45); }
+  .form-caja :focus-visible { outline-color: var(--foco); }
+  .form { display: flex; flex-direction: column; gap: 18px; }
+  .form__fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .form__error { color: var(--reponer); font: 600 15px/22px var(--font-sans); }
+  .form button[disabled] { opacity: .6; cursor: progress; }
+  .form__listo { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+  @media (max-width: 1100px) {
+    .etq-cta { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .etq-cta { clip-path: none; -webkit-mask: none; mask: none; padding: 40px 20px; border-radius: 6px; }
+    .etq-cta h2 { font-size: 52px; }
+    .form-caja { padding: 20px; }
+    .form__fila { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('consulta-form') as HTMLFormElement | null;
+  const error = document.getElementById('form-error');
+  const listo = document.getElementById('form-listo');
+  const enviar = document.getElementById('form-enviar') as HTMLButtonElement | null;
+  const plan = document.getElementById('plan') as HTMLSelectElement | null;
+
+  // Los botones "Pedir este presupuesto" dejan elegida la opción en el formulario
+  document.querySelectorAll<HTMLElement>('[data-tipo]').forEach((a) =>
+    a.addEventListener('click', () => {
+      if (plan && a.dataset.tipo) plan.value = a.dataset.tipo;
+    })
+  );
+
+  const mostrarError = (texto: string) => {
+    if (!error) return;
+    error.textContent = texto;
+    error.hidden = false;
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (error) error.hidden = true;
+
+    if (!form.checkValidity()) {
+      const primero = form.querySelector<HTMLElement>(':invalid');
+      primero?.focus();
+      mostrarError('Completá tu nombre, un mail válido y qué necesitás.');
+      return;
+    }
+
+    const datos = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (enviar) { enviar.disabled = true; enviar.textContent = 'Enviando…'; }
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      if (listo) { listo.hidden = false; listo.focus(); }
+    } catch {
+      mostrarError('No se pudo enviar. Revisá tu conexión y probá de nuevo, o escribinos por mail o Instagram.');
+    } finally {
+      if (enviar) { enviar.disabled = false; enviar.textContent = 'Enviar consulta'; }
+    }
+  });
+</script>

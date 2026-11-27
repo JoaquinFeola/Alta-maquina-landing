@@ -1,221 +1,99 @@
 ---
-import "../styles/global.css";
-import AltaMaquinaImagotipo from "../assets/images/logo-altamaquina-fondo.webp"
-
-import Container from './Container.astro';
-import DesktopNav from './ui/DesktopNav.astro';
-import MobileMenu from './ui/MobileMenu.astro';
-import * as Icons from '@tabler/icons-react';
-import { navLinksWeb, navLinksPC, pcPageLink, webPageLink } from '../data/nav';
-import { Image } from "astro:assets";
-
-interface Props {
-  page?: 'web' | 'pc';
-}
-
-const { page = 'web' } = Astro.props;
-
-const navLinks = page === 'web' ? navLinksWeb : navLinksPC;
-const crossPageLink = page === 'web' ? pcPageLink : webPageLink;
-const CrossPageIcon = page === 'web' ? Icons.IconDeviceDesktop : Icons.IconWorld;
+/**
+ * Encabezado sobre carbónico. En la home va dentro del hero; en las páginas
+ * internas forma su propia banda.
+ */
+import Marca from './Marca.astro';
+import Icono from './Icono.astro';
+import { navPrincipal } from '../data/nav';
 ---
 
-<header
-  id="main-header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 header-at-top"
->
-  <Container>
-    <nav class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/" class="flex items-center hover:opacity-80 transition-opacity shrink-0">
-          <Image src={AltaMaquinaImagotipo} alt="Alta Maquina" class="w-10 h-10 rounded-full" />
-       
-        <span class="ml-3 text-lg font-bold font-display logo-text">Alta Maquina</span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <DesktopNav navLinks={navLinks} crossPageLink={crossPageLink} CrossPageIcon={CrossPageIcon} />
-
-      <!-- Mobile Navigation -->
-      <MobileMenu navLinks={navLinks} crossPageLink={crossPageLink} CrossPageIcon={CrossPageIcon} />
+<header class="cab">
+  <div class="wrap cab__fila">
+    <Marca negativo />
+    <nav class="cab__nav" aria-label="Principal">
+      {navPrincipal.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
-  </Container>
+    <div class="cab__acciones">
+      <button class="cab__tema" type="button" data-tema aria-label="Cambiar a tema oscuro">
+        <span class="cab__luna"><Icono nombre="luna" /></span>
+        <span class="cab__sol"><Icono nombre="sol" /></span>
+      </button>
+      <a class="btn btn--claro btn--chico cab__cta" href="/#contacto">Pedir presupuesto</a>
+      <button class="btn btn--claro btn--chico cab__menu" type="button" popovertarget="menu-movil">
+        <Icono nombre="menu" />
+        Menú
+      </button>
+    </div>
+  </div>
 
-  <!-- Scroll gradient line -->
-  <div id="header-gradient-line" class="h-0.5 w-full bg-linear-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 transition-opacity duration-300"></div>
+  <div id="menu-movil" class="menu-movil" popover>
+    <div class="menu-movil__cab">
+      <Marca negativo />
+      <button class="btn btn--claro btn--chico" type="button" popovertarget="menu-movil" popovertargetaction="hide">
+        <Icono nombre="cerrar" />
+        Cerrar
+      </button>
+    </div>
+    <nav aria-label="Principal, móvil">
+      {navPrincipal.map((l) => <a href={l.href} data-cierra-menu>{l.label}</a>)}
+    </nav>
+    <a class="btn btn--oferta btn--grande" href="/#contacto" data-cierra-menu>Pedir presupuesto</a>
+  </div>
 </header>
 
-<script>
-  // Header scroll effect
-  const header = document.getElementById('main-header');
-  const gradientLine = document.getElementById('header-gradient-line');
-  const scrollThreshold = 50;
-
-  function handleScroll() {
-    if (window.scrollY < scrollThreshold) {
-      header?.classList.remove('header-scrolled');
-      header?.classList.add('header-at-top');
-      if (gradientLine) gradientLine.style.opacity = '0';
-    } else {
-      header?.classList.remove('header-at-top');
-      header?.classList.add('header-scrolled');
-      if (gradientLine) gradientLine.style.opacity = '1';
-    }
-  }
-
-  handleScroll();
-  window.addEventListener('scroll', handleScroll, { passive: true });
-
-  // Scroll Spy - Active nav indicator based on scroll position
-  const navLinks = document.querySelectorAll('.nav-link');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-  const allLinks = [...navLinks, ...mobileLinks];
-  const sections = document.querySelectorAll('section[id]');
-
-  function getSectionIds(): string[] {
-    return Array.from(sections).map(s => s.getAttribute('id') || '').filter(Boolean);
-  }
-
-  function setActiveLink(href: string) {
-    allLinks.forEach((link) => {
-      if (link instanceof HTMLAnchorElement && link.getAttribute('href') === href) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-  }
-
-  // Set first link as active on page load (hero section)
-  const sectionIds = getSectionIds();
-  if (sectionIds.length > 0) {
-    setActiveLink(`#${sectionIds[0]}`);
-  }
-
-  // More robust scroll spy using IntersectionObserver
-  // Use a larger rootMargin so we catch sections earlier
-  const observerOptions = {
-    root: null,
-    rootMargin: '-10% 0px -80% 0px',
-    threshold: 0
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        if (id) {
-          setActiveLink(`#${id}`);
-        }
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach((section) => {
-    observer.observe(section);
-  });
-</script>
-
 <style>
-  @reference "../styles/global.css";
-
-  /* At-top state — fully transparent */
-  .header-at-top {
-    @apply bg-transparent border-b-0;
+  .cab { color: #FFFFFF; border-bottom: 1px solid #4A3DA3; }
+  .cab__fila { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+  .cab__nav { display: flex; gap: 28px; margin-left: auto; }
+  .cab__nav a { color: #FFFFFF; text-decoration: none; font: 550 15px/20px var(--font-sans); padding: 8px 0; }
+  .cab__nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .cab__acciones { display: flex; align-items: center; gap: 12px; }
+  .cab__tema {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px;
+    border: 0; background: transparent; color: #FFFFFF; cursor: pointer;
   }
+  .cab__tema:hover { background: #271C6E; }
+  .cab__sol { display: none; }
+  :global(html.dark) .cab__sol { display: block; }
+  :global(html.dark) .cab__luna { display: none; }
+  .cab__menu { display: none; }
+  .cab :focus-visible { outline-color: #FFFFFF; }
 
-  .header-at-top .logo-text {
-    @apply text-gray-800 dark:text-white;
+  .menu-movil {
+    inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+    padding: 0 16px 32px; background: #33268A; color: #FFFFFF;
+    flex-direction: column; gap: 24px;
   }
+  .menu-movil:popover-open { display: flex; }
+  .menu-movil__cab { display: flex; align-items: center; justify-content: space-between; min-height: 72px; border-bottom: 1px solid #4A3DA3; }
+  .menu-movil nav { display: flex; flex-direction: column; }
+  .menu-movil nav a { color: #FFFFFF; text-decoration: none; font: 800 40px/1 var(--font-display); padding: 14px 0; border-bottom: 1px solid #4A3DA3; }
+  .menu-movil :focus-visible { outline-color: #FFFFFF; }
 
-  .header-at-top .cross-page-badge {
-    @apply text-blue-700 dark:text-blue-300;
-  }
-
-  /* Scrolled state — glass background */
-  .header-scrolled {
-    @apply bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-gray-200/50 dark:border-white/10;
-  }
-
-  .header-scrolled .logo-text {
-    @apply text-gray-900 dark:text-dark-text;
-  }
-
-  .header-scrolled .cross-page-badge {
-    @apply text-blue-600 dark:text-blue-300;
-  }
-
-  /* Scroll spy active nav indicator — animated transition */
-  .nav-link {
-    @apply text-gray-700 dark:text-white/80 transition-colors duration-200;
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(to right, #2563eb, #3b82f6);
-    border-radius: 1px;
-    opacity: 0;
-    transition: width 0.3s ease, opacity 0.3s ease;
-  }
-
-  .nav-link.active {
-    @apply text-primary dark:text-accent;
-  }
-
-  .nav-link.active::after {
-    width: 100%;
-    opacity: 1;
-  }
-
-  .nav-link:hover {
-    @apply text-blue-600 dark:text-blue-400;
-  }
-
-  /* Mobile nav links */
-  .mobile-link {
-    @apply text-gray-700 dark:text-white/80 transition-colors duration-200;
-    position: relative;
-  }
-
-  .mobile-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 4px;
-    height: 0;
-    background: linear-gradient(to bottom, #2563eb, #3b82f6);
-    border-radius: 0 2px 2px 0;
-    opacity: 0;
-    transition: height 0.3s ease, opacity 0.3s ease;
-  }
-
-  .mobile-link.active {
-    @apply text-primary dark:text-accent;
-  }
-
-  .mobile-link.active::after {
-    height: 100%;
-    opacity: 1;
-  }
-
-  .mobile-link:hover {
-    @apply text-blue-600 dark:text-blue-400;
-  }
-
-  /* Mobile menu button states */
-  .mobile-menu-btn {
-    @apply text-gray-700 dark:text-white/90;
-  }
-
-  /* Mobile menu background */
-  .mobile-menu-bg {
-    @apply bg-white/95 dark:bg-dark-bg/95 backdrop-blur-md;
+  @media (max-width: 960px) {
+    .cab__nav, .cab__cta { display: none; }
+    .cab__acciones { margin-left: auto; }
+    .cab__menu { display: inline-flex; }
   }
 </style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-tema]');
+  const html = document.documentElement;
+  const actualizar = () => {
+    const oscuro = html.classList.contains('dark');
+    boton?.setAttribute('aria-label', oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  };
+  actualizar();
+  boton?.addEventListener('click', () => {
+    const oscuro = html.classList.toggle('dark');
+    try { localStorage.setItem('theme', oscuro ? 'dark' : 'light'); } catch {}
+    actualizar();
+  });
+
+  const menu = document.getElementById('menu-movil');
+  document.querySelectorAll('[data-cierra-menu]').forEach((a) =>
+    a.addEventListener('click', () => menu?.hidePopover())
+  );
+</script>

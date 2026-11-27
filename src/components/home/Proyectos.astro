@@ -1,0 +1,49 @@
+---
+/** Proyectos propios como tarjetas giradas. Salen de src/data/proyectos.ts; sin entradas, la sección no se muestra. */
+import { proyectos } from '../../data/proyectos';
+
+const etiqueta = { 'Terminado': 'etq--ok', 'En desarrollo': 'etq--info', 'Próximamente': 'etq--info' } as const;
+const giros = ['-2deg', '1.5deg', '-1deg'];
+---
+
+{proyectos.length > 0 && (
+  <section id="proyectos" class="seccion" aria-labelledby="proyectos-titulo">
+    <div class="wrap proys__wrap">
+      <div class="g12 revela" style="align-items:end">
+        <h2 id="proyectos-titulo" class="d-l" style="grid-column:1 / span 7">Hecho en casa</h2>
+        <p class="suave" style="grid-column:8 / span 5">Proyectos propios, terminados o en desarrollo, que todavía no salieron a la venta.</p>
+      </div>
+      <div class="proys">
+        {proyectos.map((p, i) => (
+          <article class="proy revela-cae" style={`--giro:${giros[i % giros.length]}`}>
+            <div class="captura">
+              {p.captura ? <img src={p.captura} alt={`Captura de ${p.nombre}`} loading="lazy" /> : <span>{p.nombre}</span>}
+            </div>
+            <div class="proy__cab">
+              <h3 class="tit-s">{p.url ? <a href={p.url}>{p.nombre}</a> : p.nombre}</h3>
+              <span class:list={['etq', etiqueta[p.estado]]}>{p.estado}</span>
+            </div>
+            <p class="chico">{p.descripcion}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .proys__wrap { display: flex; flex-direction: column; gap: 48px; }
+  .proys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .proy {
+    background: var(--papel-alto); border: 1px solid var(--linea); border-radius: 6px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px; box-shadow: var(--sombra);
+    rotate: var(--giro); transition: rotate .2s ease;
+  }
+  .proy:nth-child(3n + 2) { margin-top: 40px; }
+  .proy:hover { rotate: 0deg; }
+  .proy__cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  @media (max-width: 960px) {
+    .proys { grid-template-columns: minmax(0, 1fr); }
+    .proy { rotate: 0deg; margin-top: 0 !important; }
+  }
+</style>

@@ -18,7 +18,7 @@ permissions:
 
 # ── VARIABLES DE ENTORNO globales del workflow ────────────────
 env:
-  NODE_VERSION: "22"
+  NODE_VERSION: "24"
 
 # ── JOBS ──────────────────────────────────────────────────────
 jobs:

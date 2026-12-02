@@ -1,0 +1,37 @@
+---
+/** Preguntas frecuentes como acordeón nativo (details/summary). */
+import Icono from './Icono.astro';
+import type { FAQItem } from '../data/faq';
+
+interface Props {
+  faqs: FAQItem[];
+}
+const { faqs } = Astro.props;
+---
+
+<div class="preguntas">
+  {faqs.map((f) => (
+    <details class="pregunta" name="preguntas">
+      <summary>
+        <span>{f.pregunta}</span>
+        <span class="pregunta__icono"><Icono nombre="mas" size={24} /></span>
+      </summary>
+      <p>{f.respuesta}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .preguntas { border-bottom: 1px solid var(--linea); }
+  .pregunta { border-top: 1px solid var(--linea); }
+  .pregunta summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    min-height: 44px; padding: 22px 0; cursor: pointer; list-style: none;
+    font: 700 28px/1.05 var(--font-display);
+  }
+  .pregunta summary::-webkit-details-marker { display: none; }
+  .pregunta summary:hover { color: var(--tinta); }
+  .pregunta__icono { display: grid; flex: none; color: var(--tinta); transition: rotate .2s ease; }
+  .pregunta[open] .pregunta__icono { rotate: 45deg; }
+  .pregunta p { padding: 0 0 24px; max-width: 42em; color: var(--texto-suave); }
+</style>

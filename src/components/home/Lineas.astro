@@ -1,0 +1,60 @@
+---
+/** Las cuatro líneas en bloques de distinto tamaño y color. Salen de src/data/lineas.ts. */
+import ArteLinea from './ArteLinea.astro';
+import { lineas } from '../../data/lineas';
+
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="hacemos" class="seccion" aria-labelledby="hacemos-titulo">
+  <div class="wrap lineas">
+    <div class="g12 revela" style="align-items:end">
+      <h2 id="hacemos-titulo" class="d-l" style="grid-column:1 / span 7">Cuatro cosas que hacemos. Todas a medida.</h2>
+      <p class="suave" style="grid-column:8 / span 5">No vendemos un sistema enlatado. Cada trabajo arranca escuchando cómo funciona tu negocio.</p>
+    </div>
+    <div class="bento">
+      {lineas.map((l, i) => (
+        <article class:list={['caja revela', `caja--${l.estilo}`, { 'caja--fila': l.arte === 'app' }]} style={`--ancho:${l.ancho}`}>
+          <div class="caja__texto">
+            <span class="chico caja__num">{dos(i + 1)} · {l.nombre}</span>
+            <h3>{l.titulo}</h3>
+            <p class="caja__p">{l.texto}</p>
+            {l.etiqueta && <span class="etq etq--info caja__etq">{l.etiqueta}</span>}
+          </div>
+          <ArteLinea arte={l.arte} />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lineas { display: flex; flex-direction: column; gap: 40px; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .caja {
+    grid-column: span var(--ancho);
+    border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+    min-height: 440px; overflow: hidden; position: relative; transition: transform .2s ease;
+  }
+  .caja:hover { transform: translateY(-4px); }
+  .caja__texto { display: flex; flex-direction: column; gap: 16px; }
+  .caja h3 { font: 800 56px/.92 var(--font-display); text-wrap: balance; }
+  .caja__p { max-width: 30em; }
+  .caja__etq { align-self: flex-start; }
+
+  .caja--tinta { background: #33268A; color: #FFFFFF; }
+  .caja--tinta .caja__num, .caja--tinta .caja__p { color: #E4E0F5; }
+  .caja--papel { background: var(--papel-alto); border: 1px solid var(--linea); }
+  .caja--papel .caja__p, .caja--hundido .caja__p { color: var(--texto-suave); }
+  .caja--hundido { background: var(--hundido); }
+  .caja--rosa { background: var(--duplicado-suave); }
+  .caja--rosa .caja__num { color: var(--texto); }
+  .caja--rosa .caja__etq { background: var(--papel-alto); }
+  .caja--fila { flex-direction: row; gap: 28px; }
+  .caja--fila .caja__texto { flex: 1; min-width: 0; }
+
+  @media (max-width: 960px) {
+    .caja { grid-column: 1 / -1; min-height: 0; padding: 24px; }
+    .caja h3 { font-size: 40px; }
+  }
+</style>

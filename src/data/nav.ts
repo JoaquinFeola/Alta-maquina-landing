@@ -3,27 +3,17 @@ export interface NavLink {
   href: string;
 }
 
-export const navLinksWeb: NavLink[] = [
-  { label: 'Inicio', href: '#hero' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Planes', href: '#planes' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Contacto', href: '#contacto' },
+/** Links del encabezado. Apuntan a secciones de la home. */
+export const navPrincipal: NavLink[] = [
+  { label: 'Qué hacemos', href: '/#hacemos' },
+  { label: 'Páginas web', href: '/#paginas-web' },
+  { label: 'Cómo trabajamos', href: '/#como' },
+  { label: 'Preguntas', href: '/preguntas-frecuentes' },
 ];
 
-export const navLinksPC: NavLink[] = [
-  { label: 'Inicio', href: '#hero' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Precios', href: '#precios' },
-  { label: 'Contacto', href: '#contacto' },
+/** Links del pie. */
+export const navPie: NavLink[] = [
+  { label: 'Preguntas frecuentes', href: '/preguntas-frecuentes' },
+  { label: 'Términos y condiciones', href: '/terminos-y-condiciones' },
+  { label: 'Privacidad', href: '/privacidad' },
 ];
-
-export const pcPageLink: NavLink = {
-  label: 'Servicio Técnico PC',
-  href: '/servicio-tecnico',
-};
-
-export const webPageLink: NavLink = {
-  label: 'Desarrollo Web',
-  href: '/',
-};

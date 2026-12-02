@@ -1,86 +1,48 @@
 ---
-import { Image } from 'astro:assets';
-import Container from './Container.astro';
-import * as Icons from '@tabler/icons-react';
-import AltaMaquinaImagotipo from "../assets/images/logo-altamaquina-fondo.webp"
-const currentYear = new Date().getFullYear();
+import Icono from './Icono.astro';
+import { navPie } from '../data/nav';
+import { redes } from '../data/contacto';
 
-const redes = [
-  { nombre: 'Facebook', url: 'https://www.facebook.com/altamaquina.sb/', Icon: Icons.IconBrandFacebook },
-  { nombre: 'Instagram', url: 'https://www.instagram.com/altamaquina.software/', Icon: Icons.IconBrandInstagram },
-  { nombre: 'Gmail', url: 'mailto:altamaquinassb@gmail.com?subject=Consulta desde la web', Icon: Icons.IconMail },
-];
-
-const links = [
-  { nombre: 'Desarrollo Web', href: '/' },
-  { nombre: 'Servicio Técnico PC', href: '/servicio-tecnico' },
-  { nombre: 'Preguntas Frecuentes', href: '/preguntas-frecuentes' },
-  { nombre: 'Políticas de Privacidad', href: '/privacidad' },
-  { nombre: 'Términos y Condiciones', href: '/terminos-y-condiciones' },
-];
+const anio = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-50 dark:bg-dark-bg-secondary border-t border-gray-200 dark:border-dark-border py-12">
-  <Container>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Brand -->
-      <div>
-        <a href="/" class="flex items-center hover:opacity-80 transition-opacity mb-4">
-          <Image src={AltaMaquinaImagotipo} alt="Alta Maquina" class="w-8 h-8 rounded-full" />
-          <span class="ml-2 text-lg font-bold font-display text-gray-900 dark:text-dark-text">Alta Maquina</span>
+<footer class="pie">
+  <div class="wrap pie__fila">
+    <div class="pie__marca">
+      <span class="pie__nombre">altamaquina</span>
+      <span class="chico">Software para comercios y emprendedores de Argentina.</span>
+    </div>
+    <nav class="pie__nav" aria-label="Pie">
+      {navPie.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="pie__redes">
+      {redes.map((r) => (
+        <a
+          href={r.url}
+          aria-label={r.nombre}
+          target={r.url.startsWith('http') ? '_blank' : undefined}
+          rel={r.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+        >
+          <Icono nombre={r.icono} />
         </a>
-        <p class="text-sm text-gray-600 dark:text-dark-text-secondary leading-relaxed">
-          Desarrollo web y servicio técnico de PC en Partido de la Costa.
-        </p>
-        <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">
-          Joaquín Feola
-        </p>
-      </div>
-
-      <!-- Navegación -->
-      <div>
-        <h3 class="text-sm font-semibold text-gray-900 dark:text-dark-text mb-4 uppercase tracking-wider">
-          Navegación
-        </h3>
-        <ul class="space-y-3">
-          {links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="text-sm text-gray-600 dark:text-dark-text-secondary hover:text-primary dark:hover:text-accent transition-colors duration-200"
-              >
-                {link.nombre}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Redes Sociales -->
-      <div>
-        <h3 class="text-sm font-semibold text-gray-900 dark:text-dark-text mb-4 uppercase tracking-wider">
-          Redes Sociales
-        </h3>
-        <div class="flex gap-3">
-          {redes.map((red) => (
-            <a
-              href={red.url}
-              target={red.url.startsWith('mailto') ? undefined : '_blank'}
-              rel={red.url.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-              class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 dark:bg-dark-bg text-gray-600 dark:text-dark-text-secondary hover:bg-primary/10 dark:hover:bg-accent/10 hover:text-primary dark:hover:text-accent transition-all duration-200"
-              aria-label={red.nombre}
-            >
-              <red.Icon className="w-5 h-5" />
-            </a>
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
-
-    <div class="mt-12 pt-8 border-t border-gray-200 dark:border-dark-border text-center">
-      <p class="text-xs text-gray-400 dark:text-gray-500">
-        &copy; {currentYear} Alta Maquina. Todos los derechos reservados.
-      </p>
-    </div>
-  </Container>
+  </div>
+  <div class="wrap">
+    <p class="chico pie__legal">© {anio} altamaquina</p>
+  </div>
 </footer>
+
+<style>
+  .pie { padding-block: 40px; border-top: 1px solid var(--linea); }
+  .pie__fila { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; }
+  .pie__marca { display: flex; flex-direction: column; gap: 4px; }
+  .pie__nombre { font: 800 28px/1 var(--font-display); color: var(--tinta); }
+  .pie__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-left: auto; }
+  .pie__nav a { color: var(--texto); font: 500 15px/20px var(--font-sans); text-underline-offset: 4px; padding-block: 12px; }
+  .pie__redes { display: flex; gap: 4px; }
+  .pie__redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: var(--texto); }
+  .pie__redes a:hover { background: var(--hundido); color: var(--tinta); }
+  .pie__legal { margin-top: 16px; }
+  @media (max-width: 960px) { .pie__nav { margin-left: 0; } }
+</style>

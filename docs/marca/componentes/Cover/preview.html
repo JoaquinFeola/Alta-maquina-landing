@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>altamaquina</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--papel); color:var(--texto); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; width:960px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .tinta { fill:var(--tinta); }
+  .suave { fill:var(--tinta-suave); }
+  .dup { fill:var(--duplicado); }
+  .deep { fill:var(--texto); }
+  .hole { fill:var(--papel); }
+  .blk { rx:var(--radius-md); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-12); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:88px; line-height:.92; font-weight:800; letter-spacing:-.01em; color:var(--tinta); }
+  .tag { margin:var(--space-3) 0 0 3px; font-size:14px; line-height:20px; color:var(--texto-suave); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      tinta 176x248 ticket slab bled off the top (the brand, largest) · duplicado 272x96 price tag bled off the right · tinta-suave 128x128 · texto 136x96 bled right — about 40% of 960x288
+  arrangement one tall ticket slab with satellites; tag and dark block share the slab's right gutter (space-4), rows separated by space-4
+  pattern     ticket perforations, from "la identidad sale del mostrador: la etiqueta y el ticket": two rows of space-2 holes at a space-4 pitch cut into the slab in papel, plus the slab's zigzag tear (space-4 teeth) and the tag's hole
+  scales      sides in space-4 multiples; gutters space-4; pitch space-4; corners radius-md on square blocks, the ticket and tag keep their cut shapes
+-->
+<path class="tinta" d="M16 -8H192V232L184 240L176 232L168 240L160 232L152 240L144 232L136 240L128 232L120 240L112 232L104 240L96 232L88 240L80 232L72 240L64 232L56 240L48 232L40 240L32 232L24 240L16 232Z"/>
+<g class="hole">
+<circle cx="32" cy="48" r="4"/><circle cx="48" cy="48" r="4"/><circle cx="64" cy="48" r="4"/><circle cx="80" cy="48" r="4"/><circle cx="96" cy="48" r="4"/><circle cx="112" cy="48" r="4"/><circle cx="128" cy="48" r="4"/><circle cx="144" cy="48" r="4"/><circle cx="160" cy="48" r="4"/><circle cx="176" cy="48" r="4"/>
+<circle cx="32" cy="200" r="4"/><circle cx="48" cy="200" r="4"/><circle cx="64" cy="200" r="4"/><circle cx="80" cy="200" r="4"/><circle cx="96" cy="200" r="4"/><circle cx="112" cy="200" r="4"/><circle cx="128" cy="200" r="4"/><circle cx="144" cy="200" r="4"/><circle cx="160" cy="200" r="4"/><circle cx="176" cy="200" r="4"/>
+</g>
+<rect class="suave blk" x="208" y="-8" width="128" height="128" rx="6"/>
+<rect class="deep blk" x="352" y="24" width="144" height="96" rx="6"/>
+<path class="dup" d="M208 184L232 136H496V232H232Z"/>
+<circle class="hole" cx="240" cy="184" r="8"/>
+</svg>
+</div>
+<div class="words">
+<p class="name">altamaquina</p>
+<p class="tag">Software para el mostrador: stock, ventas y facturación para comercios chicos.</p>
+</div>
+</div>
+<script></script>
+</body>
+</html>

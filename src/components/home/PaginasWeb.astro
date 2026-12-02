@@ -1,0 +1,71 @@
+---
+/** Tipos de página web y mantenimiento, como tickets sin precio. Salen de src/data/paginas-web.ts. */
+import { paginasWeb, mantenimientos, notaDominio } from '../../data/paginas-web';
+---
+
+<section id="paginas-web" class="seccion webs" aria-labelledby="webs-titulo">
+  <div class="wrap webs__wrap">
+    <div class="g12 revela" style="align-items:end">
+      <h2 id="webs-titulo" class="d-l" style="grid-column:1 / span 7">¿Qué página necesitás?</h2>
+      <p class="suave" style="grid-column:8 / span 5">Cada ticket dice qué incluye. El precio depende de tu proyecto: te lo pasamos por escrito, ítem por ítem, sin cargo.</p>
+    </div>
+
+    <div class="webs__grilla">
+      {paginasWeb.map((p, i) => (
+        <article class:list={['ticket ticket-s webs__ticket revela-ticket', `gira-${i % 3}`]}>
+          <h3 class="ticket__nombre">{p.nombre}</h3>
+          <p class="chico" style="margin-top:4px">{p.para}</p>
+          <p class="webs__desc">{p.descripcion}</p>
+          <hr class="corte" />
+          <ul class="items">
+            {p.incluye.map((item) => <li><span>{item}</span><span>Sí</span></li>)}
+          </ul>
+          {p.noIncluye && <p class="chico webs__no">No incluye: {p.noIncluye.join(', ').toLowerCase()}.</p>}
+          <hr class="corte" />
+          <div class="ticket__total"><span style="font-weight:650">Total</span><strong>A medida</strong></div>
+          <a class="btn btn--secundario webs__btn" href="#contacto" data-tipo={`Página web: ${p.nombre}`}>Pedir este presupuesto</a>
+        </article>
+      ))}
+    </div>
+    <p class="chico">{notaDominio}</p>
+
+    <div class="g12 webs__mant">
+      <div class="revela" style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:12px">
+        <h3 class="d-m">Después de publicarla</h3>
+        <p class="suave">Si querés, nos ocupamos de que siga andando y de los cambios de todos los meses.</p>
+      </div>
+      {mantenimientos.map((m) => (
+        <article class="ticket ticket-s revela-ticket" style="grid-column:span 4">
+          <h4 class="ticket__nombre">{m.nombre}</h4>
+          <p class="chico" style="margin-top:4px">{m.para}</p>
+          <hr class="corte" />
+          <ul class="items">
+            {m.incluye.map((item) => <li><span>{item}</span><span>Sí</span></li>)}
+          </ul>
+          {m.noIncluye && <p class="chico webs__no">No incluye: {m.noIncluye.join(', ').toLowerCase()}.</p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .webs { background: var(--hundido); }
+  .webs__wrap { display: flex; flex-direction: column; gap: 40px; }
+  .webs__grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+  .webs__ticket { transition: rotate .2s ease; }
+  .webs__ticket:hover { rotate: 0deg; }
+  .gira-0 { rotate: -1deg; }
+  .gira-1 { rotate: .8deg; margin-top: 24px; }
+  .gira-2 { rotate: -.6deg; }
+  .webs__desc { margin-top: 12px; }
+  .webs__no { margin-top: 12px; }
+  .webs__btn { margin-top: 20px; }
+  .webs__mant { align-items: start; margin-top: 24px; }
+
+  @media (max-width: 1100px) { .webs__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) {
+    .webs__grilla { grid-template-columns: minmax(0, 1fr); }
+    .webs__ticket { rotate: 0deg; margin-top: 0; }
+  }
+</style>

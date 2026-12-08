@@ -1,9 +1,14 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import react from '@astrojs/react';
+import tailwind from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://altamaquina.com',
-  integrations: [tailwind(), react(), sitemap()],
+  output: 'static',
+  adapter: cloudflare(),
+  vite: {
+    plugins: [tailwind()],
+  },
+  integrations: [sitemap()],
 });

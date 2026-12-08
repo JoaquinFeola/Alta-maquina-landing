@@ -1,64 +1,48 @@
 ---
-import Container from './Container.astro';
+import Icono from './Icono.astro';
+import { navPie } from '../data/nav';
+import { redes } from '../data/contacto';
 
-const currentYear = new Date().getFullYear();
+const anio = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-100 dark:bg-dark-bg border-t border-gray-200 dark:border-dark-border py-12">
-  <Container>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <a href="/" class="flex items-center hover:opacity-80 transition-opacity">
-          <img src="/favicon.jpg" alt="Alta Maquina" class="w-8 h-8 rounded-full object-cover mb-4" />
+<footer class="pie">
+  <div class="wrap pie__fila">
+    <div class="pie__marca">
+      <span class="pie__nombre">altamaquina</span>
+      <span class="chico">Software para comercios y emprendedores de Argentina.</span>
+    </div>
+    <nav class="pie__nav" aria-label="Pie">
+      {navPie.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="pie__redes">
+      {redes.map((r) => (
+        <a
+          href={r.url}
+          aria-label={r.nombre}
+          target={r.url.startsWith('http') ? '_blank' : undefined}
+          rel={r.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+        >
+          <Icono nombre={r.icono} />
         </a>
-        <p class="text-sm text-gray-600 dark:text-dark-text-secondary">
-          Limpieza, armado y mantenimiento de computadoras.
-        </p>
-        <p class="text-xs text-gray-500 dark:text-dark-text-secondary mt-4">
-          Joaquín Feola
-        </p>
-      </div>
-      
-      <div>
-        <h3 class="text-sm font-semibold text-gray-900 dark:text-dark-text mb-4">Contacto</h3>
-        <ul class="space-y-2 text-sm text-gray-600 dark:text-dark-text-secondary">
-          <li>
-            <a href="tel:+5491134477270" class="hover:text-primary dark:hover:text-accent transition-colors">
-              +54 9 11 3447-7270
-            </a>
-          </li>
-          <li>
-            <span>San Bernardo del Tuyú, La Costa</span>
-          </li>
-          <li>
-            <span>Buenos Aires, Argentina</span>
-          </li>
-        </ul>
-      </div>
-      
-      <div>
-        <h3 class="text-sm font-semibold text-gray-900 dark:text-dark-text mb-4">Servicios</h3>
-        <ul class="space-y-2 text-sm text-gray-600 dark:text-dark-text-secondary">
-          <li>
-            <span>Limpieza de equipos</span>
-          </li>
-          <li>
-            <span>Armado de PC a medida</span>
-          </li>
-          <li>
-            <span>Mantenimiento</span>
-          </li>
-          <li>
-            <span>Desarrollo web</span>
-          </li>
-        </ul>
-      </div>
+      ))}
     </div>
-    
-    <div class="mt-12 pt-8 border-t border-gray-200 dark:border-dark-border text-center">
-      <p class="text-xs text-gray-500 dark:text-dark-text-secondary">
-        © {currentYear} Alta Maquina. Todos los derechos reservados.
-      </p>
-    </div>
-  </Container>
+  </div>
+  <div class="wrap">
+    <p class="chico pie__legal">© {anio} altamaquina</p>
+  </div>
 </footer>
+
+<style>
+  .pie { padding-block: 40px; border-top: 1px solid var(--linea); }
+  .pie__fila { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; }
+  .pie__marca { display: flex; flex-direction: column; gap: 4px; }
+  .pie__nombre { font: 800 28px/1 var(--font-display); color: var(--tinta); }
+  .pie__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-left: auto; }
+  .pie__nav a { color: var(--texto); font: 500 15px/20px var(--font-sans); text-underline-offset: 4px; padding-block: 12px; }
+  .pie__redes { display: flex; gap: 4px; }
+  .pie__redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: var(--texto); }
+  .pie__redes a:hover { background: var(--hundido); color: var(--tinta); }
+  .pie__legal { margin-top: 16px; }
+  @media (max-width: 960px) { .pie__nav { margin-left: 0; } }
+</style>

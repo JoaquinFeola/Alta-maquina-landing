@@ -1,0 +1,115 @@
+<title>Paletas altamaquina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;650;700&display=swap">
+<style>
+/* Layout: one band per palette; each band = name + story + swatches, then a row of brand applications (logo, reversed, app icon, price tag, card) */
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --fg: #1A1D24; --muted: #5A6070; --rule: #D9DCE2;
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --sans: "Sofia Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121419; --surface: #1B1E25; --fg: #ECEEF2; --muted: #A2A8B6; --rule: #2C313C; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #121419; --surface: #1B1E25; --fg: #ECEEF2; --muted: #A2A8B6; --rule: #2C313C; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--sans); }
+.page { max-width: 1160px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 800 56px/.95 var(--display); margin: 0; text-wrap: balance; }
+.intro { max-width: 62ch; color: var(--muted); margin: 12px 0 36px; font-size: 18px; }
+
+.pal { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 24px; margin-bottom: 20px; display: grid; gap: 22px; }
+.pal-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; }
+.pal-head h2 { margin: 0; font: 800 36px/1 var(--display); display: flex; gap: 12px; align-items: baseline; }
+.pal-head h2 .n { color: var(--muted); font-size: 24px; font-variant-numeric: tabular-nums; }
+.pal-head p { margin: 8px 0 0; color: var(--muted); max-width: 58ch; }
+.sw { display: flex; gap: 6px; }
+.sw div { width: 64px; display: grid; gap: 4px; font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.sw i { display: block; height: 48px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.25); }
+
+.apps { display: grid; grid-template-columns: 1.25fr 1.25fr .7fr 1fr 1.4fr; gap: 12px; }
+.app { border-radius: 6px; min-height: 150px; display: grid; place-items: center; padding: 16px; min-width: 0; position: relative; }
+.app small { position: absolute; left: 10px; bottom: 8px; font: 500 11px/1 var(--sans); opacity: .6; }
+.on-paper { background: var(--p-paper); color: var(--p-ink); box-shadow: inset 0 0 0 1px rgba(127,127,127,.22); }
+.on-brand { background: var(--p-brand); color: var(--p-onbrand); }
+.on-soft { background: var(--p-soft); color: var(--p-ink); }
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { height: 34px; width: auto; display: block; }
+.logo span { font: 800 34px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; }
+.dot { fill: var(--p-dot); }
+.on-brand .dot { fill: var(--p-dot-onbrand, var(--p-dot)); }
+
+.icon { width: 84px; height: 84px; border-radius: 20px; background: var(--p-brand); color: var(--p-onbrand); display: grid; place-items: center; }
+.icon svg { width: 60px; height: auto; }
+
+.tag { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; padding: 10px 14px 10px 28px; font: 800 26px/1 var(--display); font-variant-numeric: tabular-nums;
+  background: var(--p-dot); color: var(--p-ondot);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle 4px at 17px 50%, #0000 96%, #000 100%); mask: radial-gradient(circle 4px at 17px 50%, #0000 96%, #000 100%); }
+.tag em { font: 600 13px/1 var(--sans); font-style: normal; opacity: .8; }
+
+.card { width: 100%; max-width: 280px; aspect-ratio: 85 / 55; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--p-paper); color: var(--p-ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 18px -10px rgba(0,0,0,.35); position: relative; overflow: hidden; }
+.card::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 12px; background: var(--p-dot); }
+.card .logo svg { height: 22px; } .card .logo span { font-size: 22px; }
+.card p { margin: 0; font: 500 12px/1.45 var(--sans); }
+.card p b { font-weight: 700; display: block; font-size: 13px; }
+
+@media (max-width: 980px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pal-head { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .apps { grid-template-columns: 1fr; } h1 { font-size: 44px; } .sw div { width: 52px; } }
+.foot { color: var(--muted); max-width: 64ch; margin-top: 28px; }
+</style>
+
+<main class="page">
+  <h1>Paletas para am.</h1>
+  <p class="intro">El logo es la 1, "am." con el punto cuadrado. Cada paleta sale de un objeto real del mostrador y se ve aplicada en el logo, el logo en negativo, el ícono de la app, una etiqueta de precio y una tarjeta. La última es la paleta actual, para comparar.</p>
+  <div id="pals"></div>
+  <p class="foot">Los precios y textos de las piezas son de ejemplo. Elegí una paleta o combiná: por ejemplo, "el verde de la 3 con el punto de la 1".</p>
+</main>
+
+<script>
+const AM = '<g fill="none" stroke="currentColor" stroke-width="7"><circle cx="16" cy="38" r="9.5"/><path d="M25.5 25V51M25.5 51V35.5a7 7 0 0 1 14 0V51M39.5 35.5a7 7 0 0 1 14 0V51"/></g><rect class="dot" x="60" y="44" width="7" height="7"/>';
+const mark = () => `<svg viewBox="0 22 70 32" aria-hidden="true">${AM}</svg>`;
+const logo = () => `<div class="logo">${mark()}<span>altamaquina</span></div>`;
+
+const paletas = [
+  { nombre: "Talonario", historia: "La copia en carbónico de un talonario de facturas: tinta violeta azulada y el rosa del duplicado. Nadie en software usa este par, y cualquier comerciante lo reconoce.",
+    c: { paper: "#FFFFFF", ink: "#33268A", brand: "#33268A", onbrand: "#FFFFFF", dot: "#FF5C7A", ondot: "#2A1F70", soft: "#FBD6DE" },
+    sw: [["Carbónico", "#33268A"], ["Duplicado", "#FF5C7A"], ["Rosa copia", "#FBD6DE"], ["Papel", "#FFFFFF"]] },
+  { nombre: "Cartón", historia: "La caja de mercadería: cartón kraft, el sello negro de la marca y el rojo de \"frágil\". Es la más cálida y la más física.",
+    c: { paper: "#FFFFFF", ink: "#2B211A", brand: "#C89B6A", onbrand: "#2B211A", dot: "#D7261E", ondot: "#FFFFFF", soft: "#EBDCC7" },
+    sw: [["Sello", "#2B211A"], ["Kraft", "#C89B6A"], ["Frágil", "#D7261E"], ["Cinta", "#EBDCC7"]] },
+  { nombre: "Almacén", historia: "El verde botella de los carteles de almacén y ferretería de barrio, con el naranja de las ofertas pintadas a mano en la vidriera.",
+    c: { paper: "#FFFFFF", ink: "#0F4C3A", brand: "#0F4C3A", onbrand: "#FFFFFF", dot: "#FF7A1A", ondot: "#1E1206", soft: "#DCEBE3" },
+    sw: [["Botella", "#0F4C3A"], ["Vidriera", "#FF7A1A"], ["Menta", "#DCEBE3"], ["Papel", "#FFFFFF"]] },
+  { nombre: "Calculadora", historia: "La calculadora del mostrador: la pantalla verde grisácea, los números oscuros y la tecla naranja de \"=\". Retro y muy reconocible.",
+    c: { paper: "#FFFFFF", ink: "#23302A", brand: "#C9D4B8", onbrand: "#23302A", dot: "#FF6A13", ondot: "#1B0F05", soft: "#E6ECDD" },
+    sw: [["Dígito", "#23302A"], ["Pantalla", "#C9D4B8"], ["Tecla =", "#FF6A13"], ["Plástico", "#E6ECDD"]] },
+  { nombre: "Sello", historia: "El sello de \"pagado\" en tinta carmín, con el amarillo mostaza de los resaltadores. Es la más fuerte de todas y no se confunde con nadie.",
+    c: { paper: "#FFFFFF", ink: "#B3122E", brand: "#B3122E", onbrand: "#FFFFFF", dot: "#F2B705", ondot: "#3A0A12", soft: "#F7DADF" },
+    sw: [["Carmín", "#B3122E"], ["Mostaza", "#F2B705"], ["Rosado", "#F7DADF"], ["Papel", "#FFFFFF"]] },
+  { nombre: "Actual", historia: "La paleta que tenemos hoy en el design system: azul tinta y amarillo de oferta. Funciona, pero es la que usan muchas ferreterías y bancos.",
+    c: { paper: "#FFFFFF", ink: "#1D2F7A", brand: "#1D2F7A", onbrand: "#FFFFFF", dot: "#FFD60A", ondot: "#18203A", soft: "#DCE3F7" },
+    sw: [["Tinta", "#1D2F7A"], ["Oferta", "#FFD60A"], ["Tinta suave", "#DCE3F7"], ["Papel", "#FFFFFF"]] },
+];
+
+document.getElementById("pals").innerHTML = paletas.map((p, i) => {
+  const vars = Object.entries(p.c).map(([k, v]) => `--p-${k}:${v}`).join(";");
+  return `<section class="pal" style="${vars}">
+    <div class="pal-head">
+      <div><h2><span class="n">${i + 1}</span>${p.nombre}</h2><p>${p.historia}</p></div>
+      <div class="sw">${p.sw.map(([n, h]) => `<div><i style="background:${h}"></i>${n}<br>${h}</div>`).join("")}</div>
+    </div>
+    <div class="apps">
+      <div class="app on-paper">${logo()}<small>Logo</small></div>
+      <div class="app on-brand">${logo()}<small>Negativo</small></div>
+      <div class="app on-soft"><div class="icon">${mark()}</div><small>App</small></div>
+      <div class="app on-paper"><span class="tag">$ 25.000<em>/ mes</em></span><small>Etiqueta</small></div>
+      <div class="app on-soft"><div class="card">${logo()}<p><b>Software para el mostrador</b>Stock, ventas y facturación<br>altamaquina.com</p></div><small>Tarjeta</small></div>
+    </div>
+  </section>`;
+}).join("");
+</script>

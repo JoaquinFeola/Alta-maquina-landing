@@ -1,0 +1,99 @@
+<title>Logos altamaquina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800;900&family=Sofia+Sans:wght@400;500;650&display=swap">
+<style>
+/* Layout: a two-column board of monogram variations, each card = big stage + lockup + small sizes + reversed chip */
+:root {
+  --papel: #F4F6F9; --papel-alto: #FFFFFF; --texto: #18203A; --texto-suave: #545D75;
+  --linea: #D5DBE5; --tinta: #1D2F7A; --on-tinta: #FFFFFF; --oferta: #FFD60A;
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --sans: "Sofia Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papel: #0E1424; --papel-alto: #172038; --texto: #E8ECF5; --texto-suave: #A3ACC2;
+  --linea: #26304D; --tinta: #9DB0FF; --on-tinta: #0E1424; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --papel: #0E1424; --papel-alto: #172038; --texto: #E8ECF5; --texto-suave: #A3ACC2;
+  --linea: #26304D; --tinta: #9DB0FF; --on-tinta: #0E1424; color-scheme: dark }
+
+body { background: var(--papel); color: var(--texto); font: 400 16px/1.6 var(--sans); }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 800 56px/.95 var(--display); color: var(--tinta); margin: 0; text-wrap: balance; }
+.intro { max-width: 60ch; color: var(--texto-suave); margin: 12px 0 32px; font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 44px; } }
+
+.op { background: var(--papel-alto); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.op header { display: flex; gap: 12px; align-items: baseline; padding: 18px 20px 0; }
+.op .n { font: 800 22px/1 var(--display); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.op h2 { font: 800 30px/1 var(--display); margin: 0; }
+.op p { margin: 6px 20px 0; color: var(--texto-suave); font-size: 15px; line-height: 1.5; max-width: 52ch; }
+.stage { height: 200px; display: grid; place-items: center; color: var(--tinta); padding: 0 20px; }
+.lock { display: flex; align-items: center; gap: 12px; padding: 0 20px 4px; color: var(--tinta); min-height: 48px; }
+.sizes { display: flex; align-items: center; gap: 16px; padding: 14px 20px 18px; color: var(--tinta); }
+.sizes small { color: var(--texto-suave); font-size: 13px; }
+.inv { margin-top: auto; background: var(--tinta); color: var(--on-tinta); padding: 16px 20px; display: flex; align-items: center; gap: 12px; min-height: 64px; }
+
+svg { display: block; }
+.acc { fill: var(--oferta); }
+.accs { stroke: var(--oferta); }
+.tile { fill: var(--tinta); } .inv .tile { fill: var(--on-tinta); }
+.tstroke { stroke: var(--on-tinta); } .inv .tstroke { stroke: var(--tinta); }
+.wm { font-family: var(--display); font-weight: 800; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+.foot { margin-top: 32px; color: var(--texto-suave); max-width: 64ch; }
+</style>
+
+<main class="page">
+  <h1>am con punto, variantes</h1>
+  <p class="intro">La 1 es la que elegiste. Las demás cambian la posición, la forma o el tamaño del punto, o la proporción de las letras. Decime cuál te gusta o qué combinarías: por ejemplo, "la 6 con el punto alto de la 2".</p>
+  <div class="grid" id="grid"></div>
+  <p class="foot">El nombre al lado del monograma usa la tipografía de la marca. Cuando elijas una variante, ajusto el espaciado fino y la paso a archivo final.</p>
+</main>
+
+<script>
+const svg = (vb, body, h) => `<svg viewBox="${vb}" style="height:${h}px;width:auto" aria-hidden="true">${body}</svg>`;
+const st = (w, extra = "") => `fill="none" stroke="currentColor" stroke-width="${w}" ${extra}`;
+
+/* Base geometry: 7-unit stroke, x-height from y=25 to y=51 (outer edges) */
+const BASE_M = 'M25.5 25V51M25.5 51V35.5a7 7 0 0 1 14 0V51M39.5 35.5a7 7 0 0 1 14 0V51';
+const base = (coin = true) =>
+  (coin ? '<circle class="acc" cx="16" cy="38" r="6"/>' : '') +
+  `<g ${st(7)}><circle cx="16" cy="38" r="9.5"/><path d="${BASE_M}"/></g>`;
+
+const ROUND_M = 'M25.5 28.5V47.5M25.5 47.5V35.5a7 7 0 0 1 14 0V47.5M39.5 35.5a7 7 0 0 1 14 0V47.5';
+const COND = `<g ${st(6)}><ellipse cx="13" cy="37" rx="7" ry="12"/><path d="M20 22V52M20 52V32a5 7 0 0 1 10 0V52M30 32a5 7 0 0 1 10 0V52"/></g>`;
+const variantes = [
+  { nombre: "Con punto", idea: "La que elegiste: am con un punto cuadrado amarillo apoyado en la línea de base.",
+    vb: "0 0 70 64", body: `${base(false)}<rect class="acc" x="60" y="44" width="7" height="7"/>` },
+  { nombre: "Punto alto", idea: "El punto sube a la altura de las letras. Juega con el nombre: es el punto \"alto\" de altamaquina.",
+    vb: "0 0 70 64", body: `${base(false)}<rect class="acc" x="60" y="25" width="7" height="7"/>` },
+  { nombre: "Punto redondo", idea: "El mismo punto, pero redondo. Se lee como un punto final de verdad y queda más suave.",
+    vb: "0 0 70 64", body: `${base(false)}<circle class="acc" cx="63.5" cy="47" r="4"/>` },
+  { nombre: "Punto etiqueta", idea: "El punto tiene la forma de una etiqueta de precio, con punta y agujero. Conecta el logo con el resto de la marca.",
+    vb: "0 0 72 64", body: `${base(false)}<path class="acc" fill-rule="evenodd" d="M58.5 47L62 42.5H70V51.5H62ZM64.3 47a1.3 1.3 0 1 0-2.6 0a1.3 1.3 0 1 0 2.6 0Z"/>` },
+  { nombre: "Punto grande", idea: "Un punto más pesado, del doble del grosor del trazo. El amarillo gana protagonismo y se ve mejor a 16 px.",
+    vb: "0 0 72 64", body: `${base(false)}<rect class="acc" x="59" y="41" width="10" height="10"/>` },
+  { nombre: "Condensada con punto", idea: "Las proporciones altas y angostas de la variante condensada, con el punto cuadrado. Combina con la tipografía del nombre.",
+    vb: "0 0 54 64", body: `${COND}<rect class="acc" x="45" y="46" width="6" height="6"/>` },
+  { nombre: "Redondeada con punto", idea: "Puntas redondas y punto redondo. Es la versión más amable y cercana.",
+    vb: "0 0 70 64", body: `<g ${st(7, 'stroke-linecap="round" stroke-linejoin="round"')}><circle cx="16" cy="38" r="9.5"/><path d="${ROUND_M}"/></g><circle class="acc" cx="63" cy="47" r="4"/>` },
+  { nombre: "Ícono de app", idea: "La versión con punto dentro de un cuadrado redondeado, para el ícono del celular y el favicon.",
+    vb: "0 0 64 64", body: `<rect class="tile" width="64" height="64" rx="14"/><g transform="translate(11 9.2) scale(.6)"><g fill="none" stroke-width="7" class="tstroke"><circle cx="16" cy="38" r="9.5"/><path d="${BASE_M}"/></g><rect class="acc" x="60" y="44" width="7" height="7"/></g>` },
+];
+
+const NAME = px => `<span class="wm" style="font-size:${px}px">altamaquina</span>`;
+document.getElementById("grid").innerHTML = variantes.map((v, i) => {
+  const m = h => svg(v.vb, v.body, h);
+  return `<section class="op">
+    <header><span class="n">${i + 1}</span><h2>${v.nombre}</h2></header>
+    <p>${v.idea}</p>
+    <div class="stage">${m(130)}</div>
+    <div class="lock">${m(38)}${NAME(40)}</div>
+    <div class="sizes">${m(32)}${m(16)}<small>32 y 16 px</small></div>
+    <div class="inv">${m(32)}${NAME(32)}</div>
+  </section>`;
+}).join("");
+</script>

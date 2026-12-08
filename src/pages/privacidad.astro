@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PaginaInterna from '../components/PaginaInterna.astro';
+import { email } from '../data/contacto';
+---
+
+<Layout
+  title="Política de privacidad | altamaquina"
+  description="Política de privacidad y tratamiento de datos personales de los usuarios del sitio de altamaquina."
+  pagina={{ titulo: 'Política de privacidad', ruta: '/privacidad' }}
+>
+  <PaginaInterna titulo="Política de privacidad" bajada="Última actualización: 27/11/2026">
+    <article class="legal">
+      <p>
+        En <strong>altamaquina</strong> valoramos y respetamos su privacidad. Esta Política de Privacidad explica cómo recopilamos, utilizamos, almacenamos y protegemos la información personal que usted nos facilita al visitar nuestro sitio web o completar nuestro formulario de contacto.
+      </p>
+
+      <h2>1. Información que recopilamos</h2>
+      <p>Recopilamos únicamente los datos necesarios para responder consultas y preparar presupuestos:</p>
+      <ul>
+        <li><strong>Datos de contacto:</strong> nombre, dirección de correo electrónico y número de teléfono (en caso de contacto por WhatsApp).</li>
+        <li><strong>Detalles del proyecto:</strong> el tipo de servicio que elige y cualquier mensaje que decida incluir de forma voluntaria en el formulario.</li>
+        <li><strong>Información técnica de navegación:</strong> datos anónimos recopilados de forma automática (dirección IP, tipo de navegador y páginas visitadas) para análisis estadístico mediante cookies básicas.</li>
+      </ul>
+
+      <h2>2. Uso de la información</h2>
+      <p>La información recopilada se utiliza exclusivamente para:</p>
+      <ul>
+        <li>Responder a las consultas enviadas a través del formulario de contacto.</li>
+        <li>Enviar presupuestos personalizados y propuestas comerciales.</li>
+        <li>Mejorar la usabilidad de nuestro sitio web y analizar el tráfico de navegación.</li>
+      </ul>
+      <p>No vendemos, alquilamos ni compartimos sus datos personales con terceras empresas para fines comerciales o publicitarios ajenos a nuestro servicio.</p>
+
+      <h2>3. Seguridad y almacenamiento</h2>
+      <p>
+        Implementamos medidas de seguridad técnicas para proteger su información. Toda la comunicación entre su navegador y nuestro sitio web se realiza de forma cifrada mediante <strong>SSL</strong>. Las consultas del formulario se envían a través del proveedor de correo electrónico <strong>Resend</strong> y se almacenan únicamente con fines operativos.
+      </p>
+
+      <h2>4. Enlaces a terceros</h2>
+      <p>
+        Nuestro sitio web contiene enlaces a sitios de terceros, como Facebook e Instagram. No tenemos control sobre el contenido ni las políticas de privacidad de esos sitios y no asumimos responsabilidad por el trato de su información en ellos.
+      </p>
+
+      <h2>5. Derechos del usuario</h2>
+      <p>
+        Usted tiene derecho a solicitar el acceso, la rectificación o la eliminación de sus datos personales de nuestros registros en cualquier momento. Para ejercerlo, escríbanos a <a href={`mailto:${email}`}>{email}</a> con el asunto "Derechos de datos personales".
+      </p>
+
+      <h2>6. Modificaciones de la política</h2>
+      <p>
+        altamaquina se reserva el derecho de actualizar esta Política de Privacidad en cualquier momento. Cualquier cambio se publicará en esta misma página con la fecha de última actualización.
+      </p>
+    </article>
+  </PaginaInterna>
+</Layout>

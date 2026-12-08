@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PaginaInterna from '../components/PaginaInterna.astro';
+import Preguntas from '../components/Preguntas.astro';
+import { faq } from '../data/faq';
+---
+
+<Layout
+  title="Preguntas frecuentes | altamaquina"
+  description="Respuestas sobre cuánto tarda una página web, el dominio, el mantenimiento y cómo trabajamos en altamaquina."
+  faqs={faq}
+  pagina={{ titulo: 'Preguntas frecuentes', ruta: '/preguntas-frecuentes' }}
+>
+  <PaginaInterna titulo="Preguntas frecuentes" bajada="Lo que más nos preguntan antes de arrancar un proyecto.">
+    <div class="g12">
+      <div style="grid-column:1 / span 8">
+        <Preguntas faqs={faq} />
+      </div>
+      <aside class="duda" style="grid-column:9 / span 4">
+        <p class="tit">¿Te quedó una duda?</p>
+        <p class="suave">Escribinos y te respondemos con lo que necesitás saber.</p>
+        <a class="btn btn--primario" href="/#contacto">Hacer una consulta</a>
+      </aside>
+    </div>
+  </PaginaInterna>
+</Layout>
+
+<style>
+  .duda { align-self: start; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 28px; background: var(--hundido); border-radius: 6px; }
+</style>

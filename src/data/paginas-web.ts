@@ -1,5 +1,5 @@
 /**
- * Tipos de página web. Se muestran como tickets, sin precio:
+ * Tipos de página web. Se muestran sin precio:
  * cada uno se presupuesta a medida.
  * Para sumar un tipo, agregá una entrada.
  */

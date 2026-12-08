@@ -19,8 +19,8 @@ import { navPrincipal } from '../data/nav';
         <span class="cab__luna"><Icono nombre="luna" /></span>
         <span class="cab__sol"><Icono nombre="sol" /></span>
       </button>
-      <a class="btn btn--claro btn--chico cab__cta" href="/#contacto">Pedir presupuesto</a>
-      <button class="btn btn--claro btn--chico cab__menu" type="button" popovertarget="menu-movil">
+      <a class="btn btn--blanco btn--chico cab__cta" href="/#contacto">Pedir presupuesto</a>
+      <button class="btn btn--borde-claro btn--chico cab__menu" type="button" popovertarget="menu-movil">
         <Icono nombre="menu" />
         Menú
       </button>
@@ -30,7 +30,7 @@ import { navPrincipal } from '../data/nav';
   <div id="menu-movil" class="menu-movil" popover>
     <div class="menu-movil__cab">
       <Marca negativo />
-      <button class="btn btn--claro btn--chico" type="button" popovertarget="menu-movil" popovertargetaction="hide">
+      <button class="btn btn--borde-claro btn--chico" type="button" popovertarget="menu-movil" popovertargetaction="hide">
         <Icono nombre="cerrar" />
         Cerrar
       </button>
@@ -38,19 +38,19 @@ import { navPrincipal } from '../data/nav';
     <nav aria-label="Principal, móvil">
       {navPrincipal.map((l) => <a href={l.href} data-cierra-menu>{l.label}</a>)}
     </nav>
-    <a class="btn btn--oferta btn--grande" href="/#contacto" data-cierra-menu>Pedir presupuesto</a>
+    <a class="btn btn--rosa btn--grande" href="/#contacto" data-cierra-menu>Pedir presupuesto</a>
   </div>
 </header>
 
 <style>
-  .cab { color: #FFFFFF; border-bottom: 1px solid #4A3DA3; }
+  .cab { color: #FFFFFF; }
   .cab__fila { display: flex; align-items: center; gap: 32px; min-height: 72px; }
   .cab__nav { display: flex; gap: 28px; margin-left: auto; }
-  .cab__nav a { color: #FFFFFF; text-decoration: none; font: 550 15px/20px var(--font-sans); padding: 8px 0; }
+  .cab__nav a { color: #FFFFFF; text-decoration: none; font: 650 15px/20px var(--font-sans); padding: 12px 0; }
   .cab__nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
   .cab__acciones { display: flex; align-items: center; gap: 12px; }
   .cab__tema {
-    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px;
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
     border: 0; background: transparent; color: #FFFFFF; cursor: pointer;
   }
   .cab__tema:hover { background: #271C6E; }
@@ -68,7 +68,7 @@ import { navPrincipal } from '../data/nav';
   .menu-movil:popover-open { display: flex; }
   .menu-movil__cab { display: flex; align-items: center; justify-content: space-between; min-height: 72px; border-bottom: 1px solid #4A3DA3; }
   .menu-movil nav { display: flex; flex-direction: column; }
-  .menu-movil nav a { color: #FFFFFF; text-decoration: none; font: 800 40px/1 var(--font-display); padding: 14px 0; border-bottom: 1px solid #4A3DA3; }
+  .menu-movil nav a { color: #FFFFFF; text-decoration: none; font: 900 36px/1 var(--font-display); letter-spacing: -.02em; padding: 16px 0; border-bottom: 1px solid #4A3DA3; }
   .menu-movil :focus-visible { outline-color: #FFFFFF; }
 
   @media (max-width: 960px) {

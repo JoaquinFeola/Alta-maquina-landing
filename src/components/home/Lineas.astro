@@ -1,60 +1,125 @@
 ---
-/** Las cuatro líneas en bloques de distinto tamaño y color. Salen de src/data/lineas.ts. */
-import ArteLinea from './ArteLinea.astro';
+/**
+ * Las cuatro líneas, cada una con el objeto del local que la representa.
+ * Si la línea tiene `media` (imagen o video real), ocupa el cuadro y el objeto
+ * queda como calco en la esquina. Salen de src/data/lineas.ts.
+ */
+import Icono from '../Icono.astro';
+import Vista from '../local/Vista.astro';
 import { lineas } from '../../data/lineas';
+import { numero } from '../local/dibujo';
 
-const dos = (n: number) => String(n).padStart(2, '0');
+const giros = ['-2deg', '1.6deg', '-1.2deg', '2deg'];
 ---
 
 <section id="hacemos" class="seccion" aria-labelledby="hacemos-titulo">
   <div class="wrap lineas">
-    <div class="g12 revela" style="align-items:end">
+    <div class="g12 revela lineas__cab">
       <h2 id="hacemos-titulo" class="d-l" style="grid-column:1 / span 7">Cuatro cosas que hacemos. Todas a medida.</h2>
-      <p class="suave" style="grid-column:8 / span 5">No vendemos un sistema enlatado. Cada trabajo arranca escuchando cómo funciona tu negocio.</p>
+      <p class="lead suave" style="grid-column:8 / span 5">No vendemos un sistema enlatado. Cada trabajo arranca escuchando cómo funciona tu negocio.</p>
     </div>
-    <div class="bento">
-      {lineas.map((l, i) => (
-        <article class:list={['caja revela', `caja--${l.estilo}`, { 'caja--fila': l.arte === 'app' }]} style={`--ancho:${l.ancho}`}>
-          <div class="caja__texto">
-            <span class="chico caja__num">{dos(i + 1)} · {l.nombre}</span>
-            <h3>{l.titulo}</h3>
-            <p class="caja__p">{l.texto}</p>
-            {l.etiqueta && <span class="etq etq--info caja__etq">{l.etiqueta}</span>}
+
+    {lineas.map((l, i) => (
+      <article id={l.id} class:list={['linea', `linea--${l.tono}`, { 'linea--invertida': i % 2 === 1 }]} aria-labelledby={`${l.id}-titulo`}>
+        <div class="linea__cuadro asienta" style={`--giro:${giros[i % giros.length]};--giro-entrada:${i % 2 ? '6deg' : '-6deg'}`}>
+          {l.media ? (
+            <>
+              {l.media.tipo === 'video' ? (
+                <video class="linea__media" src={l.media.src} poster={l.media.poster} autoplay muted loop playsinline aria-label={l.media.alt}></video>
+              ) : (
+                <img class="linea__media" src={l.media.src} alt={l.media.alt} loading="lazy" />
+              )}
+              <div class="linea__calco">
+                <Vista objeto={l.objeto} etiqueta="" />
+              </div>
+            </>
+          ) : (
+            <Vista objeto={l.objeto} etiqueta={`Dibujo de ejemplo: ${l.nombre.toLowerCase()} en el local`} class="linea__dibujo" />
+          )}
+          <span class="pin-n linea__pin" aria-hidden="true">{numero[l.objeto]}</span>
+        </div>
+
+        <div class="linea__texto revela">
+          <div class="linea__nombre">
+            <h3 id={`${l.id}-titulo`} class="d-m">{l.nombre}</h3>
+            {l.etiqueta && <span class="chip chip--blanco">{l.etiqueta}</span>}
           </div>
-          <ArteLinea arte={l.arte} />
-        </article>
-      ))}
-    </div>
+          <p class="linea__titulo">{l.titulo}</p>
+          <p class="linea__p">{l.texto}</p>
+          <ul class="linea__ejemplos">
+            {l.ejemplos.map((e) => <li><Icono nombre="check" />{e}</li>)}
+          </ul>
+          {l.id === 'web' ? (
+            <a class="linea__link" href="#paginas-web">Ver los tipos de página</a>
+          ) : (
+            <a class="linea__link" href="#contacto" data-tipo={l.nombre}>Consultar por {l.nombre.toLowerCase()}</a>
+          )}
+        </div>
+      </article>
+    ))}
   </div>
 </section>
 
 <style>
   .lineas { display: flex; flex-direction: column; gap: 40px; }
-  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
-  .caja {
-    grid-column: span var(--ancho);
-    border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
-    min-height: 440px; overflow: hidden; position: relative; transition: transform .2s ease;
+  .lineas__cab { align-items: end; margin-bottom: 24px; }
+
+  .linea {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center;
+    padding: 48px; border-radius: 28px; scroll-margin-top: 24px;
   }
-  .caja:hover { transform: translateY(-4px); }
-  .caja__texto { display: flex; flex-direction: column; gap: 16px; }
-  .caja h3 { font: 800 56px/.92 var(--font-display); text-wrap: balance; }
-  .caja__p { max-width: 30em; }
-  .caja__etq { align-self: flex-start; }
+  .linea--invertida { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .linea--invertida .linea__cuadro { order: 2; }
 
-  .caja--tinta { background: #33268A; color: #FFFFFF; }
-  .caja--tinta .caja__num, .caja--tinta .caja__p { color: #E4E0F5; }
-  .caja--papel { background: var(--papel-alto); border: 1px solid var(--linea); }
-  .caja--papel .caja__p, .caja--hundido .caja__p { color: var(--texto-suave); }
-  .caja--hundido { background: var(--hundido); }
-  .caja--rosa { background: var(--duplicado-suave); }
-  .caja--rosa .caja__num { color: var(--texto); }
-  .caja--rosa .caja__etq { background: var(--papel-alto); }
-  .caja--fila { flex-direction: row; gap: 28px; }
-  .caja--fila .caja__texto { flex: 1; min-width: 0; }
+  .linea--tinta { background: #33268A; color: #FFFFFF; }
+  .linea--tinta .linea__p, .linea--tinta .linea__ejemplos { color: #E4E0F5; }
+  .linea--tinta .linea__link { color: #FFFFFF; }
+  .linea--tinta :focus-visible { outline-color: #FFFFFF; }
+  .linea--papel { background: var(--papel-alto); box-shadow: var(--sombra); }
+  .linea--lila { background: var(--tinta-suave); }
+  .linea--rosa { background: var(--duplicado-suave); }
+  .linea--papel .linea__p, .linea--lila .linea__p, .linea--rosa .linea__p { color: var(--texto-suave); }
 
+  .linea__cuadro {
+    position: relative; border-radius: 20px; background: #33268A; padding: 12px;
+    rotate: var(--giro); transition: rotate .2s cubic-bezier(.2, .8, .2, 1), scale .2s cubic-bezier(.2, .8, .2, 1);
+    box-shadow: var(--sombra-alta);
+  }
+  .linea--tinta .linea__cuadro { background: #271C6E; }
+  .linea__cuadro:hover { rotate: 0deg; scale: 1.015; }
+  .linea__cuadro :global(.linea__dibujo) { width: 100%; height: auto; max-height: 420px; }
+  .linea__media { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #271C6E; }
+  .linea__calco {
+    position: absolute; right: -24px; bottom: -28px; width: 34%;
+    background: #33268A; border: 3px solid #FFFFFF; border-radius: 16px; padding: 6px; rotate: 4deg;
+    box-shadow: var(--sombra-alta);
+  }
+  .linea__pin { position: absolute; left: -12px; top: -12px; width: 40px; height: 40px; font-size: 18px; }
+
+  .linea__texto { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .linea__nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .chip--blanco { background: #FFFFFF; color: #2A1F70; }
+  .linea__titulo { font: 800 24px/1.2 var(--font-display); letter-spacing: -.01em; }
+  .linea__p { max-width: 32em; }
+  .linea__ejemplos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .linea__ejemplos li { display: flex; gap: 10px; align-items: flex-start; }
+  .linea__ejemplos svg { flex: none; margin-top: 3px; color: #FF5C7A; stroke-width: 2.5; }
+  .linea--rosa .linea__ejemplos svg, .linea--papel .linea__ejemplos svg, .linea--lila .linea__ejemplos svg { color: var(--tinta); }
+  .linea__link {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px;
+    font: 750 16px/1.2 var(--font-sans); color: var(--tinta); text-decoration: underline;
+  }
+
+  @media (max-width: 1100px) {
+    .linea, .linea--invertida { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px; }
+    .linea--invertida .linea__cuadro { order: 0; }
+    .linea__cuadro { max-width: 640px; }
+  }
   @media (max-width: 960px) {
-    .caja { grid-column: 1 / -1; min-height: 0; padding: 24px; }
-    .caja h3 { font-size: 40px; }
+    .linea, .linea--invertida { padding: 24px 20px 28px; border-radius: 22px; }
+    .linea__cuadro { rotate: 0deg; padding: 8px; border-radius: 16px; }
+    .linea__calco { right: -8px; bottom: -14px; }
+    .linea__pin { left: -8px; top: -10px; width: 34px; height: 34px; font-size: 16px; }
+    .linea__titulo { font-size: 21px; }
   }
 </style>

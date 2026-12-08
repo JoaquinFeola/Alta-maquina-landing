@@ -1,71 +1,214 @@
 ---
-/** Tipos de página web y mantenimiento, como tickets sin precio. Salen de src/data/paginas-web.ts. */
+/**
+ * Tipos de página web: una lista a la izquierda y el detalle a la derecha.
+ * Sin JavaScript se ven todos los detalles, uno abajo del otro.
+ * Salen de src/data/paginas-web.ts; sumar un tipo es agregar una entrada.
+ */
+import Icono from '../Icono.astro';
 import { paginasWeb, mantenimientos, notaDominio } from '../../data/paginas-web';
+
+/** Una página dibujada, distinta según el tipo, en el estilo del local. */
+const dibujo = (id: string, nombre: string) => {
+  const b = (x: number, y: number, w: number, h: number, f: string, r = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+  let s = b(0, 0, 240, 170, '#FFFFFF', 10) + b(0, 0, 240, 26, '#F5F5F9', 10) + b(0, 16, 240, 10, '#F5F5F9', 0);
+  s += b(12, 9, 9, 9, '#FF5C7A', 1) + b(150, 11, 18, 5, '#CFC8F2', 2.5) + b(174, 11, 18, 5, '#CFC8F2', 2.5) + b(198, 11, 28, 5, '#CFC8F2', 2.5);
+  s += `<text x="14" y="48" font-size="15" font-weight="900" fill="#1C1838">${nombre}</text>`;
+  if (id === 'landing') s += b(14, 58, 110, 5, '#CFC8F2') + b(14, 68, 90, 5, '#CFC8F2') + b(14, 84, 70, 18, '#FF5C7A', 9) + b(140, 40, 86, 76, '#E4E0F5', 6) + b(14, 128, 212, 30, '#F5F5F9', 6);
+  else if (id === 'institucional') for (let i = 0; i < 3; i++) s += b(14 + i * 72, 60, 64, 44, i === 1 ? '#FBD6DE' : '#E4E0F5', 6) + b(14 + i * 72, 112, 50, 5, '#CFC8F2') + b(14 + i * 72, 122, 38, 5, '#CFC8F2');
+  else if (id === 'catalogo' || id === 'tienda') {
+    for (let f = 0; f < 2; f++) for (let c = 0; c < 4; c++) s += b(14 + c * 54, 60 + f * 52, 46, 32, (f + c) % 3 ? '#E4E0F5' : '#FBD6DE', 5) + b(14 + c * 54, 96 + f * 52, 30, 4, '#CFC8F2', 2);
+    if (id === 'tienda') s += `<circle cx="214" cy="40" r="11" fill="#33268A"/><text x="214" y="44.5" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle">3</text>`;
+  } else if (id === 'turnos') {
+    for (let f = 0; f < 4; f++) for (let c = 0; c < 6; c++) s += b(14 + c * 36, 60 + f * 26, 30, 20, f === 1 && c === 3 ? '#FF5C7A' : (f + c) % 4 === 0 ? '#CFC8F2' : '#E4E0F5', 4);
+  } else for (let i = 0; i < 4; i++) s += `<rect x="${14 + (i % 2) * 108}" y="${60 + Math.floor(i / 2) * 50}" width="100" height="42" rx="6" fill="none" stroke="#FF5C7A" stroke-width="2" stroke-dasharray="6 5"/>`;
+  return `<svg viewBox="-3 -3 246 176" role="img" aria-label="Dibujo de ejemplo de ${nombre.toLowerCase()}"><g>${s}</g><rect x="0" y="0" width="240" height="170" rx="10" fill="none" stroke="#2A1F70" stroke-width="2.5"/></svg>`;
+};
 ---
 
 <section id="paginas-web" class="seccion webs" aria-labelledby="webs-titulo">
   <div class="wrap webs__wrap">
     <div class="g12 revela" style="align-items:end">
       <h2 id="webs-titulo" class="d-l" style="grid-column:1 / span 7">¿Qué página necesitás?</h2>
-      <p class="suave" style="grid-column:8 / span 5">Cada ticket dice qué incluye. El precio depende de tu proyecto: te lo pasamos por escrito, ítem por ítem, sin cargo.</p>
+      <p class="lead suave" style="grid-column:8 / span 5">Elegí un tipo y fijate qué incluye. El precio depende de tu proyecto: te lo pasamos por escrito, ítem por ítem, sin cargo.</p>
     </div>
 
-    <div class="webs__grilla">
-      {paginasWeb.map((p, i) => (
-        <article class:list={['ticket ticket-s webs__ticket revela-ticket', `gira-${i % 3}`]}>
-          <h3 class="ticket__nombre">{p.nombre}</h3>
-          <p class="chico" style="margin-top:4px">{p.para}</p>
-          <p class="webs__desc">{p.descripcion}</p>
-          <hr class="corte" />
-          <ul class="items">
-            {p.incluye.map((item) => <li><span>{item}</span><span>Sí</span></li>)}
-          </ul>
-          {p.noIncluye && <p class="chico webs__no">No incluye: {p.noIncluye.join(', ').toLowerCase()}.</p>}
-          <hr class="corte" />
-          <div class="ticket__total"><span style="font-weight:650">Total</span><strong>A medida</strong></div>
-          <a class="btn btn--secundario webs__btn" href="#contacto" data-tipo={`Página web: ${p.nombre}`}>Pedir este presupuesto</a>
-        </article>
-      ))}
-    </div>
-    <p class="chico">{notaDominio}</p>
+    <div class="webs__visor" data-visor>
+      <div class="webs__lista" role="tablist" aria-label="Tipos de página web" aria-orientation="vertical" hidden data-tabs>
+        {paginasWeb.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p.id}`}
+            aria-controls={`web-${p.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="webs__tab"
+          >
+            <span class="webs__tab-nombre">{p.nombre}</span>
+            <span class="webs__tab-para">{p.para}</span>
+          </button>
+        ))}
+      </div>
 
-    <div class="g12 webs__mant">
-      <div class="revela" style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:12px">
+      <div class="webs__detalles">
+        {paginasWeb.map((p) => (
+          <article class="panel webs__detalle" id={`web-${p.id}`} role="tabpanel" aria-labelledby={`tab-${p.id}`} data-panel>
+            <div class="webs__detalle-cab">
+              <div class="webs__detalle-txt">
+                <h3 class="d-m">{p.nombre}</h3>
+                <p class="lead">{p.descripcion}</p>
+              </div>
+              <div class="webs__dibujo" set:html={dibujo(p.id, p.nombre)} />
+            </div>
+            <div class="webs__columnas">
+              <div>
+                <p class="webs__rotulo">Incluye</p>
+                <ul class="webs__items">
+                  {p.incluye.map((item) => <li><Icono nombre="check" />{item}</li>)}
+                </ul>
+              </div>
+              {p.noIncluye && (
+                <div>
+                  <p class="webs__rotulo">No incluye</p>
+                  <ul class="webs__items webs__items--no">
+                    {p.noIncluye.map((item) => <li><Icono nombre="cerrar" />{item}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+            <div class="webs__pie">
+              <p class="webs__precio">Presupuesto <strong>a medida</strong></p>
+              <a class="btn btn--primario" href="#contacto" data-tipo={`Página web: ${p.nombre}`}>Pedir este presupuesto</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+    <p class="chico webs__nota">{notaDominio}</p>
+
+    <div class="webs__mant">
+      <div class="revela webs__mant-txt">
         <h3 class="d-m">Después de publicarla</h3>
         <p class="suave">Si querés, nos ocupamos de que siga andando y de los cambios de todos los meses.</p>
       </div>
-      {mantenimientos.map((m) => (
-        <article class="ticket ticket-s revela-ticket" style="grid-column:span 4">
-          <h4 class="ticket__nombre">{m.nombre}</h4>
-          <p class="chico" style="margin-top:4px">{m.para}</p>
-          <hr class="corte" />
-          <ul class="items">
-            {m.incluye.map((item) => <li><span>{item}</span><span>Sí</span></li>)}
+      <div class="panel webs__planes revela">
+      {mantenimientos.map((m, i) => (
+        <article class:list={['webs__plan', { 'webs__plan--fuerte': i === 1 }]}>
+          <h4 class="tit">{m.nombre}</h4>
+          <p class="chico">{m.para}</p>
+          <ul class="webs__items">
+            {m.incluye.map((item) => <li><Icono nombre="check" />{item}</li>)}
           </ul>
-          {m.noIncluye && <p class="chico webs__no">No incluye: {m.noIncluye.join(', ').toLowerCase()}.</p>}
+          {m.noIncluye && <p class="chico">No incluye: {m.noIncluye.join(', ').toLowerCase()}.</p>}
         </article>
       ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .webs { background: var(--hundido); }
+  .webs { background: #33268A; color: #FFFFFF; }
+  .webs :focus-visible { outline-color: #FFFFFF; }
+  .webs .panel :focus-visible { outline-color: var(--foco); }
+  .webs > .wrap > .g12 .suave, .webs__nota, .webs__mant-txt .suave { color: #E4E0F5; }
   .webs__wrap { display: flex; flex-direction: column; gap: 40px; }
-  .webs__grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
-  .webs__ticket { transition: rotate .2s ease; }
-  .webs__ticket:hover { rotate: 0deg; }
-  .gira-0 { rotate: -1deg; }
-  .gira-1 { rotate: .8deg; margin-top: 24px; }
-  .gira-2 { rotate: -.6deg; }
-  .webs__desc { margin-top: 12px; }
-  .webs__no { margin-top: 12px; }
-  .webs__btn { margin-top: 20px; }
-  .webs__mant { align-items: start; margin-top: 24px; }
 
-  @media (max-width: 1100px) { .webs__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 960px) {
-    .webs__grilla { grid-template-columns: minmax(0, 1fr); }
-    .webs__ticket { rotate: 0deg; margin-top: 0; }
+  .webs__visor { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+  .webs__visor:not(.listo) { grid-template-columns: minmax(0, 1fr); }
+  .webs__visor:not(.listo) .webs__detalles { display: grid; gap: 24px; }
+
+  .webs__lista { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 24px; }
+  .webs__tab {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    min-height: 64px; padding: 12px 18px; border: 2px solid transparent; border-radius: var(--r-control);
+    background: transparent; color: var(--texto); cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .webs__tab { color: #FFFFFF; }
+  .webs__tab:hover { background: #271C6E; }
+  .webs__tab[aria-selected='true'] { background: #FFFFFF; color: #1C1838; }
+  .webs__tab[aria-selected='true'] .webs__tab-para { color: #5A5670; }
+  .webs__tab-nombre { font: 850 20px/1.15 var(--font-display); letter-spacing: -.01em; }
+  .webs__tab-para { font: 450 14px/19px var(--font-sans); color: #CFC8F2; }
+
+  .webs__detalle { padding: 36px; display: flex; flex-direction: column; gap: 28px; }
+  .webs__detalle-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 24px; align-items: start; }
+  .webs__detalle-txt { display: flex; flex-direction: column; gap: 10px; }
+  .webs__dibujo { rotate: 3deg; margin: -56px -64px 0 0; filter: drop-shadow(0 14px 18px rgba(17, 14, 34, .35)); font-family: var(--font-sans); }
+  .webs__dibujo :global(svg) { width: 100%; height: auto; }
+  .webs__columnas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; }
+  .webs__rotulo { font: 750 14px/20px var(--font-sans); color: var(--texto-suave); margin-bottom: 12px; }
+  .webs__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .webs__items li { display: flex; gap: 10px; align-items: flex-start; }
+  .webs__items svg { flex: none; margin-top: 3px; color: var(--tinta); stroke-width: 2.5; }
+  .webs__items--no li { color: var(--texto-suave); }
+  .webs__items--no svg { color: var(--linea-fuerte); stroke-width: 2; }
+  .webs__pie {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    padding-top: 24px; border-top: 2px dashed var(--linea);
+  }
+  .webs__precio { font: 450 16px/1.2 var(--font-sans); color: var(--texto-suave); }
+  .webs__precio strong { display: block; font: 900 32px/1 var(--font-display); letter-spacing: -.02em; color: var(--texto); }
+
+  @keyframes entra-detalle { from { opacity: 0; translate: 0 12px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .listo .webs__detalle:not([hidden]) { animation: entra-detalle .3s cubic-bezier(.16, 1, .3, 1); }
+  }
+
+  .webs__mant { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: center; margin-top: 32px; }
+  .webs__planes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+  .webs__mant-txt { display: flex; flex-direction: column; gap: 12px; }
+  .webs__plan { display: flex; flex-direction: column; gap: 12px; padding: 32px; }
+  .webs__plan--fuerte { background: var(--duplicado-suave); }
+
+  @media (max-width: 1100px) {
+    .webs__visor.listo { grid-template-columns: minmax(0, 1fr); }
+    .webs__lista { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+    .webs__tab { flex: none; min-height: 56px; }
+    .webs__tab-para { display: none; }
+    .webs__mant { grid-template-columns: minmax(0, 1fr); }
+    .webs__dibujo { margin: -40px -40px 0 0; }
+  }
+  @media (max-width: 700px) {
+    .webs__detalle { padding: 24px 20px; }
+    .webs__columnas { grid-template-columns: minmax(0, 1fr); }
+    .webs__planes { grid-template-columns: minmax(0, 1fr); }
+    .webs__detalle-cab { grid-template-columns: minmax(0, 1fr); }
+    .webs__dibujo { max-width: 240px; margin: 0; rotate: 2deg; }
   }
 </style>
+
+<script>
+  const visor = document.querySelector<HTMLElement>('[data-visor]');
+  const lista = visor?.querySelector<HTMLElement>('[data-tabs]');
+  const tabs = Array.from(visor?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []);
+  const paneles = Array.from(visor?.querySelectorAll<HTMLElement>('[data-panel]') ?? []);
+
+  const elegir = (tab: HTMLButtonElement, foco = false) => {
+    tabs.forEach((t) => {
+      const activo = t === tab;
+      t.setAttribute('aria-selected', String(activo));
+      t.tabIndex = activo ? 0 : -1;
+    });
+    paneles.forEach((p) => (p.hidden = p.id !== tab.getAttribute('aria-controls')));
+    if (foco) tab.focus();
+  };
+
+  if (visor && lista && tabs.length) {
+    lista.hidden = false;
+    visor.classList.add('listo');
+    elegir(tabs[0]);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => elegir(t));
+      t.addEventListener('keydown', (e) => {
+        const teclas: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in teclas) {
+          e.preventDefault();
+          elegir(tabs[(i + teclas[e.key] + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') { e.preventDefault(); elegir(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); elegir(tabs[tabs.length - 1], true); }
+      });
+    });
+  }
+</script>

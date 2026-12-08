@@ -10,30 +10,30 @@ import { cinta } from '../../data/lineas';
 </div>
 
 <style>
-  .cinta { position: relative; background: #FF5C7A; color: #2A1F70; overflow: hidden; border-block: 2px solid #2A1F70; }
+  .cinta { position: relative; background: #FF5C7A; color: #2A1F70; overflow: hidden; }
   .cinta__pista { display: flex; width: max-content; }
   .cinta__pista span {
-    font: 800 44px/1 var(--font-display); padding: 18px 28px 18px 0; white-space: nowrap;
-    display: flex; align-items: center; gap: 28px;
+    font: 900 34px/1 var(--font-display); letter-spacing: -.025em; padding: 20px 26px 20px 0; white-space: nowrap;
+    display: flex; align-items: center; gap: 26px;
   }
-  .cinta__pista span::after { content: ""; width: 14px; height: 14px; background: #2A1F70; display: block; }
+  /* Separador: una baldosa del piso del local */
+  .cinta__pista span::after { content: ""; width: 18px; height: 10px; background: #2A1F70; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); display: block; }
   .cinta__pausa {
     position: absolute; right: 16px; top: 50%; translate: 0 -50%;
-    min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px;
-    background: #2A1F70; color: #FFFFFF; font: 650 14px/1 var(--font-sans); cursor: pointer;
+    min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px;
+    background: #2A1F70; color: #FFFFFF; font: 700 14px/1 var(--font-sans); cursor: pointer;
   }
   .cinta__pausa:hover { background: #33268A; }
   .cinta__pausa:focus-visible { outline: 2px solid #2A1F70; outline-offset: 2px; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cinta__pista { animation: desliza 32s linear infinite; }
+    .cinta__pista { animation: desliza 36s linear infinite; }
   }
-  /* Sin animación no hace falta el botón */
   @media (prefers-reduced-motion: reduce) {
     .cinta__pausa { display: none; }
   }
   @media (max-width: 960px) {
-    .cinta__pista span { font-size: 30px; }
+    .cinta__pista span { font-size: 26px; padding-block: 16px; }
     .cinta__pausa { font-size: 13px; padding: 0 12px; }
   }
 </style>

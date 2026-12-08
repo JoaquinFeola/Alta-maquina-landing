@@ -1,0 +1,29 @@
+---
+/**
+ * Las capas del local, definidas una sola vez en la página para reusarlas con <Vista>.
+ * Va una vez por página, antes de cualquier <Vista>.
+ */
+import { base, alfombra, planta, sistemas, web, arca, app, decorado, plano } from './dibujo';
+
+const muebles = (encendido: boolean) =>
+  web(['ferreteria'], encendido) +
+  arca(encendido) +
+  planta() +
+  sistemas(['ferreteria'], encendido) +
+  app(['ferreteria'], encendido);
+
+const capas =
+  `<g id="lc-base">${base()}${alfombra()}</g>` +
+  `<g id="lc-plano">${plano()}</g>` +
+  `<g id="lc-armado">${muebles(false)}</g>` +
+  `<g id="lc-andando">${muebles(true)}</g>` +
+  `<g id="lc-deco">${decorado('ferreteria')}</g>`;
+---
+
+<svg class="piezas" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs set:html={`<g stroke="#2A1F70" stroke-width="2" stroke-linejoin="round">${capas}</g>`} />
+</svg>
+
+<style>
+  .piezas { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>

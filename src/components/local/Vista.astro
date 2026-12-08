@@ -1,0 +1,30 @@
+---
+/**
+ * Una vista del local (entero o recortado sobre un objeto), armada con las capas de <Piezas>.
+ * `etapa` elige qué se ve: vacío, plano, armado (pantallas apagadas) o andando.
+ */
+import { vistaLocal, vistas, type ObjetoId } from './dibujo';
+
+interface Props {
+  objeto?: ObjetoId;
+  etapa?: 'vacio' | 'plano' | 'armado' | 'andando';
+  /** Qué muestra el dibujo. Vacío si es decorativo (por ejemplo, junto a una imagen real). */
+  etiqueta?: string;
+  class?: string;
+}
+const { objeto, etapa = 'andando', etiqueta, class: clase } = Astro.props;
+const viewBox = objeto ? vistas[objeto] : vistaLocal;
+const a11y = etiqueta ? { role: 'img', 'aria-label': etiqueta } : { 'aria-hidden': 'true' as const };
+---
+
+<svg class:list={['vista', clase]} viewBox={viewBox} {...a11y}>
+  <use href="#lc-base" />
+  {etapa === 'plano' && <use href="#lc-plano" />}
+  {etapa === 'armado' && <use href="#lc-armado" />}
+  {etapa === 'andando' && <use href="#lc-andando" />}
+  {!objeto && (etapa === 'armado' || etapa === 'andando') && <use href="#lc-deco" />}
+</svg>
+
+<style>
+  .vista { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+</style>

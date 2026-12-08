@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import Preguntas from '../components/Preguntas.astro';
+import Piezas from '../components/local/Piezas.astro';
 import Hero from '../components/home/Hero.astro';
 import Cinta from '../components/home/Cinta.astro';
 import Lineas from '../components/home/Lineas.astro';
@@ -16,6 +17,7 @@ import { faq } from '../data/faq';
   title="altamaquina | Sistemas de gestión, páginas web, ARCA y apps a medida"
   faqs={faq}
 >
+  <Piezas />
   <Hero />
   <Cinta />
   <main>
@@ -27,7 +29,8 @@ import { faq } from '../data/faq';
       <div class="wrap g12">
         <div class="revela" style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:16px">
           <h2 id="preguntas-titulo" class="d-l">Preguntas frecuentes</h2>
-          <a class="btn btn--texto" href="/preguntas-frecuentes">Ver todas</a>
+          <p class="suave">Si no está tu duda, escribinos.</p>
+          <a class="btn btn--texto" href="/preguntas-frecuentes">Ver todas las preguntas</a>
         </div>
         <div style="grid-column:6 / span 7">
           <Preguntas faqs={faq} />
@@ -40,7 +43,6 @@ import { faq } from '../data/faq';
 </Layout>
 
 <style>
-  .preguntas-home { background: var(--hundido); margin-bottom: 96px; }
-  .btn--texto { align-self: flex-start; padding: 0; min-height: 44px; color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-  @media (max-width: 960px) { .preguntas-home { margin-bottom: 64px; } }
+  .preguntas-home { background: var(--hundido); }
+  .btn--texto { align-self: flex-start; padding: 0; min-height: 44px; color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; font-weight: 750; }
 </style>

@@ -1,9 +1,13 @@
 ---
-/** Proyectos propios como tarjetas giradas. Salen de src/data/proyectos.ts; sin entradas, la sección no se muestra. */
+/**
+ * Proyectos propios. Salen de src/data/proyectos.ts; sin entradas, la sección no se muestra.
+ * Con `captura` se ve la imagen; sin captura, el celular del local dibujado.
+ */
+import Vista from '../local/Vista.astro';
 import { proyectos } from '../../data/proyectos';
 
-const etiqueta = { 'Terminado': 'etq--ok', 'En desarrollo': 'etq--info', 'Próximamente': 'etq--info' } as const;
-const giros = ['-2deg', '1.5deg', '-1deg'];
+const chip = { 'Terminado': 'chip--ok', 'En desarrollo': 'chip--tinta', 'Próximamente': 'chip--rosa' } as const;
+const giros = ['-1.5deg', '1.5deg', '-1deg'];
 ---
 
 {proyectos.length > 0 && (
@@ -11,19 +15,25 @@ const giros = ['-2deg', '1.5deg', '-1deg'];
     <div class="wrap proys__wrap">
       <div class="g12 revela" style="align-items:end">
         <h2 id="proyectos-titulo" class="d-l" style="grid-column:1 / span 7">Hecho en casa</h2>
-        <p class="suave" style="grid-column:8 / span 5">Proyectos propios, terminados o en desarrollo, que todavía no salieron a la venta.</p>
+        <p class="lead suave" style="grid-column:8 / span 5">Proyectos propios, terminados o en desarrollo, que todavía no salieron a la venta.</p>
       </div>
       <div class="proys">
         {proyectos.map((p, i) => (
-          <article class="proy revela-cae" style={`--giro:${giros[i % giros.length]}`}>
-            <div class="captura">
-              {p.captura ? <img src={p.captura} alt={`Captura de ${p.nombre}`} loading="lazy" /> : <span>{p.nombre}</span>}
+          <article class="panel proy asienta" style={`--giro:${giros[i % giros.length]}`}>
+            <div class="proy__cuadro">
+              {p.captura ? (
+                <img src={p.captura} alt={`Captura de ${p.nombre}`} loading="lazy" />
+              ) : (
+                <Vista objeto="app" etiqueta={`Dibujo de ejemplo de ${p.nombre} en un celular`} />
+              )}
             </div>
-            <div class="proy__cab">
-              <h3 class="tit-s">{p.url ? <a href={p.url}>{p.nombre}</a> : p.nombre}</h3>
-              <span class:list={['etq', etiqueta[p.estado]]}>{p.estado}</span>
+            <div class="proy__texto">
+              <div class="proy__cab">
+                <h3 class="tit">{p.url ? <a href={p.url}>{p.nombre}</a> : p.nombre}</h3>
+                <span class:list={['chip', chip[p.estado]]}>{p.estado}</span>
+              </div>
+              <p class="suave">{p.descripcion}</p>
             </div>
-            <p class="chico">{p.descripcion}</p>
           </article>
         ))}
       </div>
@@ -33,17 +43,17 @@ const giros = ['-2deg', '1.5deg', '-1deg'];
 
 <style>
   .proys__wrap { display: flex; flex-direction: column; gap: 48px; }
-  .proys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .proy {
-    background: var(--papel-alto); border: 1px solid var(--linea); border-radius: 6px; padding: 18px;
-    display: flex; flex-direction: column; gap: 12px; box-shadow: var(--sombra);
-    rotate: var(--giro); transition: rotate .2s ease;
-  }
-  .proy:nth-child(3n + 2) { margin-top: 40px; }
+  .proys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 40px; }
+  .proy { padding: 14px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 40px; padding: 18px; rotate: var(--giro); transition: rotate .2s cubic-bezier(.2, .8, .2, 1); }
   .proy:hover { rotate: 0deg; }
-  .proy__cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  @media (max-width: 960px) {
-    .proys { grid-template-columns: minmax(0, 1fr); }
-    .proy { rotate: 0deg; margin-top: 0 !important; }
+  .proy__cuadro { border-radius: 12px; background: #33268A; padding: 10px; aspect-ratio: 16 / 11; display: grid; place-items: center; overflow: hidden; }
+  .proy__cuadro img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .proy__cuadro :global(.vista) { height: 100%; width: auto; }
+  .proy__texto { display: flex; flex-direction: column; gap: 14px; padding: 8px 32px 8px 0; }
+  .proy__texto .tit { font-size: 36px; letter-spacing: -.02em; }
+  .proy__cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 700px) {
+    .proy { rotate: 0deg; grid-template-columns: minmax(0, 1fr); }
+    .proy__texto { padding: 0 8px 8px; }
   }
 </style>

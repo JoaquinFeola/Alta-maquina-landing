@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { getSchemas } from '../utils/schema';
 import type { FAQItem } from '../data/faq';
-import sofiaDisplayUrl from '../fonts/SofiaSansExtraCondensed-Latin.woff2?url';
 import sofiaTextoUrl from '../fonts/SofiaSans-Latin.woff2?url';
 
 interface Props {
@@ -40,7 +39,6 @@ const schemas = getSchemas({ siteURL, description, faqs, pagina });
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#33268A" />
 
-    <link rel="preload" href={sofiaDisplayUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sofiaTextoUrl} as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

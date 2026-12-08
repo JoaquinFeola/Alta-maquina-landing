@@ -1,17 +1,33 @@
 /**
  * Las líneas de trabajo que muestra la home, todas al mismo nivel.
- * Para sumar una línea, agregá una entrada. `arte` elige el dibujo
- * (ver src/components/home/ArteLinea.astro) y `estilo` el color del bloque.
+ * Para sumar una línea, agregá una entrada.
+ *
+ * - `objeto`: qué objeto del local la representa (ver src/components/local/dibujo.ts).
+ * - `tono`: color del panel de la línea.
+ * - `media`: imagen o video real del sistema. Mientras no haya, se muestra el objeto
+ *   del local dibujado. Los archivos van en /public (por ejemplo /media/stock.mp4).
  */
+import type { ObjetoId } from '../components/local/dibujo';
+
+export interface Media {
+  tipo: 'imagen' | 'video';
+  src: string;
+  /** Qué se ve, para quien no puede verlo */
+  alt: string;
+  /** Imagen fija para los videos, mientras cargan */
+  poster?: string;
+}
+
 export interface Linea {
   id: string;
   nombre: string;
   titulo: string;
   texto: string;
-  arte: 'sistema' | 'web' | 'arca' | 'app';
-  estilo: 'tinta' | 'papel' | 'hundido' | 'rosa';
-  /** Columnas de 12 que ocupa en escritorio */
-  ancho: 5 | 6 | 7 | 12;
+  /** Ejemplos concretos de lo que se puede hacer */
+  ejemplos: string[];
+  objeto: ObjetoId;
+  tono: 'tinta' | 'rosa' | 'lila' | 'papel';
+  media?: Media;
   etiqueta?: string;
 }
 
@@ -21,36 +37,36 @@ export const lineas: Linea[] = [
     nombre: 'Sistemas de gestión',
     titulo: 'Lo que hoy anotás en un cuaderno.',
     texto: 'Stock, caja, turnos, pedidos o producción, en un sistema hecho para cómo trabajás.',
-    arte: 'sistema',
-    estilo: 'tinta',
-    ancho: 7,
+    ejemplos: ['Te avisa cuando la cinta aisladora baja de 10 unidades', 'Cierre de caja al final del día'],
+    objeto: 'sistemas',
+    tono: 'tinta',
   },
   {
     id: 'web',
     nombre: 'Páginas web',
     titulo: 'Que te encuentren y te escriban.',
     texto: 'Landing pages, sitios institucionales, catálogos, turnos online y tiendas. Adaptadas al celular y listas para Google.',
-    arte: 'web',
-    estilo: 'papel',
-    ancho: 5,
+    ejemplos: ['Botón de WhatsApp en cada página', 'Tus productos con foto y precio', 'Turnos que se reservan solos'],
+    objeto: 'web',
+    tono: 'papel',
   },
   {
     id: 'arca',
     nombre: 'Integración con ARCA',
     titulo: 'Facturá sin salir de tu sistema.',
-    texto: 'La factura A o B sale aprobada en el momento de cobrar.',
-    arte: 'arca',
-    estilo: 'hundido',
-    ancho: 5,
+    texto: 'La factura A o B sale aprobada por ARCA en el momento de cobrar.',
+    ejemplos: ['Factura electrónica desde la misma venta', 'Factura A o B, según a quién le vendés'],
+    objeto: 'arca',
+    tono: 'lila',
   },
   {
     id: 'apps',
     nombre: 'Apps de celular',
     titulo: 'Tu negocio en el bolsillo.',
     texto: 'Apps para vender y controlar desde el celular. Estamos terminando altamaquina app, para emprendedores.',
-    arte: 'app',
-    estilo: 'rosa',
-    ancho: 7,
+    ejemplos: ['Cargás una venta en la feria y se descuenta del stock', 'Tus datos quedan en tu propio Google Drive'],
+    objeto: 'app',
+    tono: 'rosa',
     etiqueta: 'Próximamente',
   },
 ];

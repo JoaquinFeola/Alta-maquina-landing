@@ -63,7 +63,21 @@ Design system navegable: https://claude.ai/artifact/CxUJu3RedXKfhufEwy3p7G
 - **Preguntas frecuentes:** se mantienen, sin las de servicio técnico. `/servicio-tecnico` redirige a la home.
 - **Datos:** líneas, tipos de página web, proyectos, proceso y preguntas viven en `src/data/`. Sumar uno es agregar una entrada.
 
+## 28/11/2026
+
+### Contacto y soporte
+- **Decisión:** WhatsApp y el formulario de contacto tienen el mismo peso como vía de contacto.
+- **Decisión:** se confirma la promesa "Te respondemos por WhatsApp en el día, de lunes a sábado".
+- **Decisión:** altamaquina la lleva una sola persona. La web dice "nosotros" como marca, pero no inventa un equipo.
+
+### Nueva dirección para la web: se abre el rediseño
+- **Decisión:** se conservan la paleta Talonario (carbónico `#33268A` y duplicado `#FF5C7A`), el logo am. y el movimiento con collage (piezas superpuestas y giradas, cinta que corre, una home viva y con mucho color).
+- **Sale de la web principal:** la idea del mostrador (tickets, etiquetas colgantes y talonario como lenguaje de la página). Esos objetos quedan para las pantallas de los sistemas de stock, no para la home.
+- **Abierto:** la tipografía (Sofia Sans no se confirmó) y si se siguen usando las pantallas de sistema dibujadas. Se definen en el rediseño de la home.
+- **Autoridad:** cuando exista, `DESIGN.md` (en la raíz) manda sobre este libro de marca en lo visual. Se escribe recién cuando la nueva dirección esté elegida.
+- **Consecuencia:** las secciones de `README.md` sobre elementos firma, tipografía y la home F describen la dirección anterior hasta que se actualicen.
+
 ## Abiertas
 
 - **Proyectos propios para la sección de trabajos:** faltan nombres, para qué sirve cada uno y capturas reales.
-- **Promesa de soporte a confirmar:** "Te respondemos por WhatsApp en el día, de lunes a sábado".
+- **Número de WhatsApp:** falta cargarlo en `src/data/contacto.ts`.

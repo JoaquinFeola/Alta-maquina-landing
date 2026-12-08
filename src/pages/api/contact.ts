@@ -9,6 +9,7 @@ export const POST: APIRoute = async ({ request }) => {
       email: string;
       mensaje?: string;
       plan?: string;
+      telefono?: string;
     };
 
     if (!body.nombre || !body.email) {
@@ -40,6 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
           <h2>Nuevo mensaje desde altamaquina.com</h2>
           <p><strong>Nombre:</strong> ${body.nombre}</p>
           <p><strong>Email:</strong> ${body.email}</p>
+          ${body.telefono ? `<p><strong>WhatsApp o teléfono:</strong> ${body.telefono}</p>` : ''}
           ${body.plan ? `<p><strong>Plan:</strong> ${body.plan}</p>` : ''}
           ${body.mensaje ? `<p><strong>Mensaje:</strong><br>${body.mensaje}</p>` : ''}
           <hr/>

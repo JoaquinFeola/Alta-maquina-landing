@@ -28,7 +28,6 @@ jobs:
       - name: Compilar proyecto
         run: bun run build
 
-    steps:
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v4
         with:
